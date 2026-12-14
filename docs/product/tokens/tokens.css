@@ -1,0 +1,204 @@
+/* Generated from tokens.json by compile_tokens.py. */
+:root {
+  --eh-oxblood: #1B060A;
+  --eh-wine: #4F0E1B;
+  --eh-ruby: #721C2B;
+  --eh-gold: #E1BD81;
+  --eh-copper: #885023;
+  --eh-sheet: #FFFCF6;
+  --eh-pale: #F7F3EB;
+  --eh-line: #D8CEC1;
+  --eh-ink: #2A1719;
+  --eh-muted: #6A5B57;
+  --eh-confirmed: #215945;
+  --eh-font-display: "Bodoni Moda", Georgia, serif;
+  --eh-font-interface: "DM Sans", Arial, sans-serif;
+  --eh-font-reading: Georgia, "Times New Roman", serif;
+  --eh-font-devanagari: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  --eh-font-arabic: "Noto Sans Arabic", Tahoma, sans-serif;
+  --eh-font-urdu: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+  --eh-size-caption: 0.8125rem;
+  --eh-leading-caption: 1.5;
+  --eh-size-dense: 0.9375rem;
+  --eh-leading-dense: 1.5;
+  --eh-size-body: 1rem;
+  --eh-leading-body: 1.55;
+  --eh-size-reading: 1.125rem;
+  --eh-leading-reading: 1.65;
+  --eh-size-subtitle: 1.375rem;
+  --eh-leading-subtitle: 1.35;
+  --eh-size-title: 2rem;
+  --eh-leading-title: 1.2;
+  --eh-size-display: 3.5rem;
+  --eh-leading-display: 1.06;
+  --eh-space-4: 4px;
+  --eh-space-8: 8px;
+  --eh-space-16: 16px;
+  --eh-space-24: 24px;
+  --eh-space-32: 32px;
+  --eh-space-40: 40px;
+  --eh-space-48: 48px;
+  --eh-space-64: 64px;
+  --eh-space-80: 80px;
+  --eh-space-96: 96px;
+  --eh-motion-standard: 240ms;
+  --eh-motion-section: 300ms;
+  --eh-motion-reduced: 0ms;
+  --eh-motion-critical: 0ms;
+}
+:root, [data-eh-theme="light"] {
+  --eh-canvas: #F7F3EB;
+  --eh-paper: #FFFCF6;
+  --eh-text: #2A1719;
+  --eh-secondary: #6A5B57;
+  --eh-action: #4F0E1B;
+  --eh-on-action: #FFFCF6;
+  --eh-focus: #721C2B;
+  --eh-control: #826D64;
+  --eh-rule: #D8CEC1;
+  --eh-status-normal-ink: #215945;
+  --eh-status-normal-fill: #E8F4ED;
+  --eh-status-borderline-ink: #654100;
+  --eh-status-borderline-fill: #FFF0CD;
+  --eh-status-abnormal-ink: #783208;
+  --eh-status-abnormal-fill: #FFE9D7;
+  --eh-status-critical-ink: #7B001A;
+  --eh-status-critical-fill: #FFECEE;
+  --eh-status-pending-ink: #394B5D;
+  --eh-status-pending-fill: #EFF3F7;
+  --eh-status-ai-drafted-ink: #513974;
+  --eh-status-ai-drafted-fill: #F1EDFC;
+  --eh-status-clinician-verified-ink: #145449;
+  --eh-status-clinician-verified-fill: #E3F7F4;
+  --eh-status-unverified-ink: #564843;
+  --eh-status-unverified-fill: #F4EFEB;
+  --eh-status-conflicting-ink: #79224B;
+  --eh-status-conflicting-fill: #FCE9F3;
+}
+[data-eh-theme="dark"] {
+  --eh-canvas: #1B060A;
+  --eh-paper: #2D171E;
+  --eh-text: #FFFCF6;
+  --eh-secondary: #DACAC4;
+  --eh-action: #F7DED9;
+  --eh-on-action: #4F0E1B;
+  --eh-focus: #E1BD81;
+  --eh-control: #B99D95;
+  --eh-rule: #594048;
+  --eh-status-normal-ink: #B3EACF;
+  --eh-status-normal-fill: #103429;
+  --eh-status-borderline-ink: #FCE19A;
+  --eh-status-borderline-fill: #422D00;
+  --eh-status-abnormal-ink: #FFD1A7;
+  --eh-status-abnormal-fill: #421E0B;
+  --eh-status-critical-ink: #FFDFE3;
+  --eh-status-critical-fill: #550216;
+  --eh-status-pending-ink: #D0E2F8;
+  --eh-status-pending-fill: #14293C;
+  --eh-status-ai-drafted-ink: #E1D1FF;
+  --eh-status-ai-drafted-fill: #2C1F44;
+  --eh-status-clinician-verified-ink: #ADEEDF;
+  --eh-status-clinician-verified-fill: #05362F;
+  --eh-status-unverified-ink: #E9DDD8;
+  --eh-status-unverified-fill: #322825;
+  --eh-status-conflicting-ink: #FFCDE3;
+  --eh-status-conflicting-fill: #48122D;
+}
+[data-eh-density="patient"] {
+  --eh-gap: 24px;
+  --eh-row: 64px;
+  --eh-target: 48px;
+  --eh-measure: 60ch;
+  --eh-size: var(--eh-size-reading);
+  --eh-leading: var(--eh-leading-reading);
+}
+[data-eh-density="clinician"] {
+  --eh-gap: 16px;
+  --eh-row: 48px;
+  --eh-target: 44px;
+  --eh-measure: 68ch;
+  --eh-size: var(--eh-size-dense);
+  --eh-leading: var(--eh-leading-dense);
+}
+[data-eh-density="lab"] {
+  --eh-gap: 16px;
+  --eh-row: 64px;
+  --eh-target: 56px;
+  --eh-measure: 62ch;
+  --eh-size: var(--eh-size-body);
+  --eh-leading: var(--eh-leading-body);
+}
+[data-eh-status] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eh-space-8);
+  padding: var(--eh-space-4) var(--eh-space-8);
+  border-inline-start: 4px solid currentColor;
+  font-family: var(--eh-font-interface);
+  font-weight: 700;
+  line-height: var(--eh-leading-body);
+  font-variant-numeric: tabular-nums;
+}
+[data-eh-status] svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-eh-status="normal"] {
+  color: var(--eh-status-normal-ink);
+  background-color: var(--eh-status-normal-fill);
+  border-inline-start-style: solid;
+}
+[data-eh-status="borderline"] {
+  color: var(--eh-status-borderline-ink);
+  background-color: var(--eh-status-borderline-fill);
+  border-inline-start-style: dotted;
+}
+[data-eh-status="abnormal"] {
+  color: var(--eh-status-abnormal-ink);
+  background-color: var(--eh-status-abnormal-fill);
+  border-inline-start-style: dashed;
+}
+[data-eh-status="critical"] {
+  color: var(--eh-status-critical-ink);
+  background-color: var(--eh-status-critical-fill);
+  border-inline-start-style: double;
+  animation: none;
+  transition: none;
+}
+[data-eh-status="pending"] {
+  color: var(--eh-status-pending-ink);
+  background-color: var(--eh-status-pending-fill);
+  border-inline-start-style: dotted;
+}
+[data-eh-status="ai-drafted"] {
+  color: var(--eh-status-ai-drafted-ink);
+  background-color: var(--eh-status-ai-drafted-fill);
+  border-inline-start-style: dashed;
+}
+[data-eh-status="clinician-verified"] {
+  color: var(--eh-status-clinician-verified-ink);
+  background-color: var(--eh-status-clinician-verified-fill);
+  border-inline-start-style: double;
+}
+[data-eh-status="unverified"] {
+  color: var(--eh-status-unverified-ink);
+  background-color: var(--eh-status-unverified-fill);
+  border-inline-start-style: dotted;
+}
+[data-eh-status="conflicting"] {
+  color: var(--eh-status-conflicting-ink);
+  background-color: var(--eh-status-conflicting-fill);
+  border-inline-start-style: dashed;
+}
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --eh-motion-standard: 0ms;
+  --eh-motion-section: 0ms;
+}
+}

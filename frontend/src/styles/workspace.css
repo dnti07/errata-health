@@ -1,0 +1,69 @@
+.workspace{min-height:calc(100svh - 74px);background:var(--pale);color:var(--ink);font-variant-numeric:tabular-nums}
+.workspace .mast .shell{min-height:72px}
+.role-label{font-size:14px;color:#f4debb;border-inline-start:1px solid #9b7964;padding-inline-start:20px;margin-inline-start:10px}
+.mast-actions{gap:16px}
+.tabs{background:var(--sheet);border-bottom:1px solid var(--line)}
+.tabs nav{display:flex;gap:28px}
+.tabs nav button{display:flex;align-items:center;gap:8px;position:relative;min-height:59px;font-size:15px;color:var(--muted)}
+.tabs nav button:hover,.tabs nav button[aria-current]{color:var(--brand)}
+.tabs nav button[aria-current]{font-weight:700}
+.tabs nav button[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--brand)}
+.content{padding:clamp(32px,3.3vw,53px) 0 80px}
+.notifications{position:sticky;top:10px;z-index:5}
+.notifications:has(.notice){pointer-events:none}
+.page-heading{align-items:end;gap:28px;margin-bottom:30px}
+.page-heading h1{margin:10px 0 8px}
+.page-heading p{max-width:705px}
+.surface{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 24px #21040803;min-width:0}
+.panel-head{border-bottom:1px solid var(--line);padding:20px var(--inset)}
+.panel-head h2{margin-block-start:5px}
+.panel-head small{font-size:13px}
+.panel-head>small{text-align:end}
+.empty{padding:62px var(--inset);text-align:center}
+.empty .icon{color:var(--mark)}
+.empty h2{margin:18px 0 10px}
+.reading{max-width:960px}
+.stack{display:grid;gap:var(--gap)}
+.setting{padding:var(--inset)}
+.setting .row{flex-wrap:wrap}
+.setting h2{margin:0 0 6px}
+.setting p{margin-block:12px}
+.setting>.toggle{border-block:1px solid var(--line);padding:18px 0;margin-block:20px}
+.setting>.toggle:last-child{margin-bottom:0;border-bottom:none}
+.book{font-family:var(--book);font-size:21px;line-height:1.55;color:var(--ink)}
+.quote-line .plain{white-space:nowrap;flex-shrink:0}
+.quote-line .badge{flex-shrink:0}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.result-body{padding:var(--inset)}
+.progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;list-style:none;padding:0;margin-block:4px 24px}
+.progress li{position:relative;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center}
+.progress li:not(:first-child):before{content:"";height:1px;width:calc(100% - 32px);background:var(--line);position:absolute;inset-inline-end:calc(50% + 16px);top:14px}
+.progress li.reached:before{background:var(--good)}
+.progress li span{width:28px;height:28px;border:1px solid var(--control);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.progress li.reached{color:var(--good);font-weight:700}
+.progress li.reached span{border-color:var(--good);background:var(--goodBg)}
+.progress li[aria-current] span{background:var(--good);color:var(--sheet)}
+.measurement,.pending{padding:17px 20px;background:var(--tint);margin-bottom:18px;border-radius:4px}
+.measurement{gap:18px}
+.measurement b{font-size:24px;font-weight:700}
+.measurement>div:last-child{text-align:end}
+.critical{display:flex;gap:13px;align-items:start;background:var(--alertBg);color:var(--alert);border-inline-start:4px solid var(--alert);padding:16px;margin-block:16px}
+.critical .icon{margin-top:3px;stroke-width:2}
+.critical p{color:inherit;font-size:14px;margin-top:4px}
+.timeline{list-style:none;padding:0 0 12px}
+.timeline li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px}
+.timeline b{text-transform:capitalize}
+.timeline span{color:var(--muted);text-align:end}
+.laboratory .primary{min-height:52px;min-width:210px;font-size:16px}
+.bar{margin:16px 0;font-size:14px}
+.bar b{white-space:nowrap}
+.bar progress{width:100%;height:6px;border:0;display:block;appearance:none;background:var(--line);color:var(--brand);margin-top:6px}
+.bar progress::-webkit-progress-bar{background:var(--line)}
+.bar progress::-webkit-progress-value{background:var(--brand)}
+.bar progress::-moz-progress-bar{background:var(--brand)}
+.audit{margin-top:var(--gap)}
+.scroll-table{overflow:auto;max-height:700px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+th,td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:start}
+th{position:sticky;top:0;background:var(--sheet);color:var(--brand)}
+

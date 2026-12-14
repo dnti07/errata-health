@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="circle-check" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><path d="m7.7 12 2.8 2.8L16.3 9"/>
+  </symbol>
+  <symbol id="half-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><path d="M12 3v18M8 4l-4 4m8-1-9 9m9-3-6 6"/>
+  </symbol>
+  <symbol id="triangle" viewBox="0 0 24 24">
+    <path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/>
+  </symbol>
+  <symbol id="octagon-alert" viewBox="0 0 24 24">
+    <path d="M8 2h8l6 6v8l-6 6H8l-6-6V8Zm4 5v6m0 3v.4"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>
+  </symbol>
+  <symbol id="page-pencil" viewBox="0 0 24 24">
+    <path d="M8 21H4V3h10l4 4v2m-5-6v5h5M7 12h4m-4 4h2m3 2 7-7 2.6 2.6-7 7-3.5.9Z"/>
+  </symbol>
+  <symbol id="shield-check" viewBox="0 0 24 24">
+    <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Zm-4 9.8 2.7 2.7 5.6-5.6"/>
+  </symbol>
+  <symbol id="question" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v.1"/>
+  </symbol>
+  <symbol id="opposed-arrows" viewBox="0 0 24 24">
+    <path d="M3 8h17m-4-4 4 4-4 4m5 4H4m4-4-4 4 4 4"/>
+  </symbol>
+</svg>
