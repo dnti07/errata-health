@@ -58,13 +58,9 @@ def _intervals(rows: list[dict]) -> dict:
     names = (*METHODS, "tfidf_minus_overlap")
     estimates = {key: [] for key in names}
     for _ in range(REPEATS):
-        draw = [
-            r for cluster in rng.choices(clusters, k=len(clusters)) for r in cluster
-        ]
+        draw = [r for cluster in rng.choices(clusters, k=len(clusters)) for r in cluster]
         for key in METHODS:
-            estimates[key].append(
-                sum(r["target"] in _refs(r, key) for r in draw) / len(draw)
-            )
+            estimates[key].append(sum(r["target"] in _refs(r, key) for r in draw) / len(draw))
         estimates["tfidf_minus_overlap"].append(
             estimates["tfidf"][-1] - estimates["overlap"][-1]
         )
@@ -83,9 +79,7 @@ def fingerprint(bank: dict) -> dict:
     for module in sorted(base.glob("*.py")):
         code.update(module.name.encode())
         code.update(module.read_text(encoding="utf-8").encode())
-    canonical = json.dumps(
-        bank, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    )
+    canonical = json.dumps(bank, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return {
         "dataset_sha256": hashlib.sha256(canonical.encode()).hexdigest(),
         "software_sha256": code.hexdigest(),
@@ -123,9 +117,7 @@ def detailed(bank: dict | None = None) -> dict:
             "state_counts": dict(sorted(Counter(r["state"] for r in rows).items())),
             "issued": len(resolved),
             "correct_when_issued": correct,
-            "selective_accuracy": round(correct / len(resolved), 5)
-            if resolved
-            else None,
+            "selective_accuracy": round(correct / len(resolved), 5) if resolved else None,
             "abstained": len(rows) - len(resolved),
             "flawed_among_abstentions": sum(
                 r["gold"] != "keep" and r["state"] in UNCERTAIN for r in rows

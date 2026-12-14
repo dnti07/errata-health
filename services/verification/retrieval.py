@@ -59,16 +59,13 @@ def bm25(query: str, documents: Sequence[str]) -> Ranking:
     def score(row: Counter[str]) -> float:
         scale = BM25_K1 * (1 - BM25_B + BM25_B * row.total() / avg)
         return sum(
-            weight * (BM25_K1 + 1) * row[t] / (row[t] + scale)
-            for t, weight in weights.items()
+            weight * (BM25_K1 + 1) * row[t] / (row[t] + scale) for t, weight in weights.items()
         )
 
     return _positive([score(row) for row in bag])
 
 
-def checked_retrieval(
-    rank_fn: Retriever, query: str, turns: Sequence[str]
-) -> list[int]:
+def checked_retrieval(rank_fn: Retriever, query: str, turns: Sequence[str]) -> list[int]:
     """Fail closed on a malformed future adapter response."""
     seen: list[int] = []
     previous = math.inf

@@ -13,7 +13,9 @@ from .legacy import terms
 CONDITION = re.compile(
     r"\b(?:if|unless|depends?|dependent|depending|subject to|provided that|"
     r"conditional|contingent|only|in case|until|pending|as long as|would|may|"
-    r"might|possibly|perhaps|could|should|not yet|to be confirmed)\b",
+    r"might|possibly|perhaps|could|should|not yet|to be confirmed|"
+    r"by(?=\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"today|tomorrow|tonight|noon|midnight|the end of)))\b",
     re.IGNORECASE,
 )
 NEGATION = re.compile(
@@ -42,9 +44,7 @@ DATES = re.compile(
     r"\d{1,4}[-/:]\d{1,2}(?:[-/]\d{2,4})?)\b",
     re.IGNORECASE,
 )
-LATERALITY = re.compile(
-    r"\b(?:left|right|bilateral|both sides?|unilateral)\b", re.IGNORECASE
-)
+LATERALITY = re.compile(r"\b(?:left|right|bilateral|both sides?|unilateral)\b", re.IGNORECASE)
 ROUTE = re.compile(
     r"\b(?:oral|orally|by mouth|intravenous|intramuscular|iv|im|topical|subcutaneous|inhaled|sublingual|intranasal|route of administration)\b",
     re.IGNORECASE,
@@ -106,9 +106,7 @@ def topic(text: str) -> set[str]:
         "pm",
         "am",
     }
-    return {
-        t for t in terms(text) if len(t) > 1 and t not in blocked and not t.isnumeric()
-    }
+    return {t for t in terms(text) if len(t) > 1 and t not in blocked and not t.isnumeric()}
 
 
 def incompatible(a: str, b: str) -> bool:

@@ -75,16 +75,13 @@ def _context(query: str, docs: Sequence[str], first: int) -> list[int]:
             continue
         same = _shared(doc, anchor) or _shared(query, doc)
         if CORRECTION.search(doc) and (
-            same
-            or incompatible(anchor, doc)
-            or (i == first + 1 and not CONDITION.search(doc))
+            same or incompatible(anchor, doc) or (i == first + 1 and not CONDITION.search(doc))
         ):
             priority = 0
         elif same and (opposite(doc, anchor) or incompatible(doc, anchor)):
             priority = 1
         elif CONDITION.search(doc) and (
-            same
-            or (i == first + 1 and (anchor.endswith("?") or CONDITION.search(anchor)))
+            same or (i == first + 1 and (anchor.endswith("?") or CONDITION.search(anchor)))
         ):
             priority = 2
         elif i == first + 1 and NEGATION.search(doc) and (same or anchor.endswith("?")):
@@ -102,9 +99,7 @@ def _state(text: str, primary: str, evidence: Sequence[str]) -> State:
         if extra == primary:
             continue
         if (
-            CORRECTION.search(extra)
-            or CORRECTION.search(primary)
-            or _shared(primary, extra)
+            CORRECTION.search(extra) or CORRECTION.search(primary) or _shared(primary, extra)
         ) and (opposite(extra, primary) or incompatible(extra, primary)):
             return "Conflicting evidence"
     # A condition in the request or reply can qualify the entire sentence.
@@ -124,11 +119,7 @@ def _state(text: str, primary: str, evidence: Sequence[str]) -> State:
     prefix = source_words[: len(words)] == words and source_words[
         len(words) : len(words) + 1
     ] == ("and",)
-    if (
-        words
-        and (words == source_words or prefix)
-        and not primary.rstrip().endswith("?")
-    ):
+    if words and (words == source_words or prefix) and not primary.rstrip().endswith("?"):
         return "Supported"
     vocabulary = set().union(*(topic(s) for s in evidence))
     unseen = topic(text) - vocabulary
@@ -144,12 +135,7 @@ def inspect_claim(
     retriever: Retriever = tfidf,
 ) -> Claim:
     """Return one-based evidence references and an uncalibrated reviewer cue."""
-    if (
-        not isinstance(text, str)
-        or not text.strip()
-        or type(number) is not int
-        or number < 1
-    ):
+    if not isinstance(text, str) or not text.strip() or type(number) is not int or number < 1:
         raise ValueError("Expected a nonempty statement and a positive integer ID")
     if isinstance(docs, (bytes, str)) or not all(
         isinstance(s, str) and s.strip() for s in docs

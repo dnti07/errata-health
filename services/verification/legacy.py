@@ -118,9 +118,7 @@ def cases(path=ROOT / "benchmarks" / "cases.txt"):
 
 def terms(sentence):
     return [
-        w
-        for w in re.findall(r"[a-z0-9]+", sentence.lower())
-        if w not in STOP and w != "s"
+        w for w in re.findall(r"[a-z0-9]+", sentence.lower()) if w not in STOP and w != "s"
     ]
 
 
@@ -180,9 +178,7 @@ def benchmark(bank):
             "chance": round(sum(1 / len(bank[r["case"]]["turns"]) for r in items), 4),
         }
 
-    groups = {
-        label: metrics([r for r in rows if r["label"] == label]) for label in LABELS
-    }
+    groups = {label: metrics([r for r in rows if r["label"] == label]) for label in LABELS}
     groups["errors"] = metrics([r for r in rows if r["label"] != "keep"])
     return dict(rows=rows, **metrics(rows), groups=groups)
 
@@ -270,16 +266,10 @@ def replay(session, study):
             raise ValueError("Case or condition does not match the route.")
         ms, views = record.get("ms"), record.get("opened")
         if type(ms) is not int or not 0 <= ms <= 2**53 - 1:
-            raise ValueError(
-                "Elapsed time must be a nonnegative integer in milliseconds."
-            )
+            raise ValueError("Elapsed time must be a nonnegative integer in milliseconds.")
         claims = study["cases"][cid]["claims"]
         cells = confusion(claims, record.get("mask"))
-        if (
-            type(views) is not int
-            or not 0 <= views <= 15
-            or (views and mode == "plain")
-        ):
+        if type(views) is not int or not 0 <= views <= 15 or (views and mode == "plain"):
             raise ValueError("Invalid hint mask.")
         for idx, claim in enumerate(claims):
             if (views & (1 << idx)) and not claim["link"]:

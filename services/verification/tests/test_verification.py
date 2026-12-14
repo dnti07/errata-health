@@ -5,11 +5,13 @@ from __future__ import annotations
 import io
 import json
 import math
+import re
 import sys
 import unittest
 from collections import Counter
 from contextlib import redirect_stdout
 from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
 
 from services.verification import (
@@ -108,9 +110,16 @@ class Review(unittest.TestCase):
         self.assertTrue(hint["high_risk"])
         self.assertEqual(hint["state"], "Supported")
         self.assertTrue(
-            {"Date or time", "Consent", "Negation", "Number or quantity"}
-            <= set(hint["cues"])
+            {"Date or time", "Consent", "Negation", "Number or quantity"} <= set(hint["cues"])
         )
+
+    def test_deadline_and_delivery_channel_differ(self):
+        deadline = inspect_claim("The form must arrive.", ["The form must arrive by Friday."])
+        self.assertEqual(deadline["state"], "Dropped condition")
+        ordinary = inspect_claim(
+            "The form will arrive by post.", ["The form will arrive by post."]
+        )
+        self.assertNotIn("Condition or uncertainty", ordinary["cues"])
 
     def test_priority_cues(self):
         sample = "Allergy, left, pregnancy, oral medicine, mg, weekly."
@@ -186,9 +195,7 @@ class Retrieval(unittest.TestCase):
     def test_aggregate_matches_rows(self):
         result, rows = benchmark(), records(cases())
         self.assertEqual(result["n"], len(rows))
-        self.assertEqual(
-            (result["top1"], result["overlap"], result["bm25"]), (43, 42, 43)
-        )
+        self.assertEqual((result["top1"], result["overlap"], result["bm25"]), (43, 42, 43))
         self.assertEqual((result["flawed_hits"], result["flawed"]), (13, 18))
         self.assertEqual(
             result["context_hits"], sum(r["target"] in r["context"] for r in rows)
@@ -208,6 +215,14 @@ class Retrieval(unittest.TestCase):
 
 
 class Study(unittest.TestCase):
+    def test_offline_exercise_uses_original_key(self):
+        root = Path(__file__).resolve().parents[3]
+        page = (root / "study" / "Errata-Study.html").read_text(encoding="utf-8")
+        source = re.search(r"window\.STUDY=(\{.*\})", page)
+        self.assertIsNotNone(source)
+        self.assertEqual(json.loads(source.group(1)), compile_study())
+        self.assertNotIn("fetch(", page)
+
     def test_schedule_balance(self):
         bank = cases()
         routes = schedules(bank)

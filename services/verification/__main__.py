@@ -15,9 +15,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="cmd", required=True)
     for name in ("benchmark", "packet", "rows"):
         sub = commands.add_parser(name)
-        sub.add_argument(
-            "--cases", type=Path, help="A separate, fictional cases.txt bank"
-        )
+        sub.add_argument("--cases", type=Path, help="A separate, fictional cases.txt bank")
     commands.add_parser("schedules")
     compare = commands.add_parser("agreement")
     compare.add_argument("first", type=Path)
@@ -31,11 +29,7 @@ def main() -> None:
         elif args.cmd == "replay":
             result = analyse(read_json(args.session))
         else:
-            bank = (
-                cases(args.cases)
-                if getattr(args, "cases", None) is not None
-                else cases()
-            )
+            bank = cases(args.cases) if getattr(args, "cases", None) is not None else cases()
             runner = {
                 "packet": blank_packet,
                 "benchmark": detailed,

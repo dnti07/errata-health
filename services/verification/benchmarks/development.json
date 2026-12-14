@@ -2,7 +2,7 @@
   "scope": "Synthetic retrieval and tentative text cues only",
   "manifest": {
     "dataset_sha256": "8c1220bf9d36f189753cebf615676c381838eb5a5953d61d73db496d4bd6902e",
-    "software_sha256": "e6408166ad2503322fe4f06f5a5464887cc1629f589d0b6847e249987f2ebf8b",
+    "software_sha256": "76701a22c018b2f05e684442eab57436ecdca27a13fb6b1dc2aee35e5d035430",
     "bm25_k1": 1.2,
     "bm25_b": 0.75,
     "max_context_lines": 3,

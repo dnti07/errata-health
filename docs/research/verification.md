@@ -42,9 +42,18 @@
 
 [BRIEF] The original timed exercise uses 144 schedules. Each schedule gives two plain and two linked notes with matched error profiles. Use `python -m services.verification schedules` to inspect assignments and `python -m services.verification replay run.json` to rescore an original export. The replay reports misses, false flags, sensitivity, precision, d-prime and response criterion by condition. A half-count correction keeps the normal quantiles finite. Mean time per statement divides the observed mean note duration by four. No participant outcomes were collected for these results.
 
+## Proposed extension to spoken encounters
+
+[ASSUMPTION] With consent, a multilingual recognizer would assign each turn a stable identifier, speaker, timestamp range, locale and transcript version. A corrected turn would keep its identity and gain a version. Every claim that cites an earlier version would reopen for review. Unclear speakers or dates would stay unresolved until a reviewer checks them.
+
+[ASSUMPTION] A draft generator would emit structured statements with proposed source identifiers. A validator would reject unknown identifiers, separate compound statements into individual claims and preserve the original wording, subject, timing, negation and conditions. Retrieval would search the whole transcript independently of the generator’s citations. In C05 a useful evidence set would tag turn 3 as the request and turn 4 as the reply and qualification. Any later correction would appear with its own timestamp and source.
+
+[ASSUMPTION] The Retriever interface permits a local dense ranker. A hybrid ranker could merge dense and lexical candidates, rerank claim and turn pairs with a cross-encoder and retain nearby qualifications or later contradictions. A separate verifier would check whether the combined evidence entails, contradicts or leaves the claim unsupported. A careful interface would distinguish a failed search from a successful search with insufficient evidence. Both would require human review. Confidence would remain hidden until held-out calibration supported its use for the language and task.
+
+[ASSUMPTION] A second reviewer would mark source facts that the note should cover, including problems, medicines, allergies, urgent concerns, plans and the patient’s own priorities. Compare these against the draft and classify each omission as major if it could change a decision or follow-up, minor if it has no likely effect on either, or unresolved if the reviewers disagree. Record why. The current lexical coverage pass cannot grade this severity.
+
 ## A stronger next experiment
 
-Freeze the rules before opening a separate test bank. Have independent reviewers mark all necessary evidence spans, omissions, genuinely uncertain items and acceptable alternative readings. Include multi-turn corrections, noisy input and cases without a valid source. Compare retrieval at a fixed line budget, then measure the burden of extra lines and wrong cues in a separate randomized reader study. Track false reassurance and missed issues as well as speed.
+[ASSUMPTION] Freeze the rules before opening a separate test bank. Have independent reviewers mark all necessary evidence spans, omissions, genuinely uncertain items and acceptable alternative readings. Include multi-turn corrections, noisy input and cases without a valid source. Compare retrieval at a fixed line budget, then measure the burden of extra lines and wrong cues in a separate randomized reader study. Track false reassurance and missed issues as well as speed.
 
-The Retriever interface permits a future local dense or hybrid ranker. A reranker and a separate entailment model would each need independent testing against the frozen reference set. Speech recognition, speaker assignment and automatic note drafting would introduce additional errors upstream. These components remain proposals. The released demonstration uses written fictional material and makes no clinical decisions.
-
+[BRIEF] The released demonstration uses written fictional material. It has no audio input, automatic note generator, dense model or clinical decision function. The original timed exercise in study/Errata-Study.html uses the single TF-IDF hint and preserves the original scoring key.
