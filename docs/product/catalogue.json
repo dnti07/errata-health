@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "PT-001",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Offer verified email, phone OTP, optional ABHA linking and device unlock.",
+    "rationale": "A changed phone must not create another record.",
+    "test": "Challenge a recycled number before linking it.",
+    "risk": "Account takeover"
+  },
+  {
+    "id": "PT-002",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Separate family profiles and time-limited proxy grants.",
+    "rationale": "The actor and patient may differ.",
+    "test": "Allow booking only, deny notes and expire the grant mid-session.",
+    "risk": "Excess proxy access"
+  },
+  {
+    "id": "PT-003",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Apply adolescent and guardian visibility rules to every channel.",
+    "rationale": "A family account may expose restricted text.",
+    "test": "Hide a protected item from proxy search, export and previews.",
+    "risk": "Household disclosure"
+  },
+  {
+    "id": "PT-004",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Support narrated tasks, assisted access, large text and low bandwidth.",
+    "rationale": "Review should work without images.",
+    "test": "Complete one review using narration with images blocked.",
+    "risk": "Exclusion"
+  },
+  {
+    "id": "PT-005",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Send opt-in SMS or WhatsApp notices with neutral previews.",
+    "rationale": "Phones may be shared.",
+    "test": "Revoke a channel and cancel its queued notice.",
+    "risk": "Message leakage"
+  },
+  {
+    "id": "PT-006",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Allow one-action withdrawal of assistance and scope grants by provider, purpose, duration and data category.",
+    "rationale": "Readers need continuing control.",
+    "test": "Withdraw assistance and check a new clinician view. Test expiry before pilot.",
+    "risk": "Stale permissions"
+  },
+  {
+    "id": "PT-007",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Provide a personal access ledger and locks for sensitive categories.",
+    "rationale": "A patient should be able to question access.",
+    "test": "Show actor, time and purpose without revealing protected data.",
+    "risk": "Unnoticed access"
+  },
+  {
+    "id": "PT-008",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Track scoped PDF and FHIR exports, correction and deletion requests.",
+    "rationale": "A disposition needs a reason.",
+    "test": "Export one visit and exclude other visits. Show an explicit hold for retained data.",
+    "risk": "Overbroad export"
+  },
+  {
+    "id": "PT-009",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Request recording consent separately and display capture status.",
+    "rationale": "General consent cannot replace an explicit choice.",
+    "test": "Withdraw in a simulated call and verify capture stops on every device.",
+    "risk": "Unwanted recording"
+  },
+  {
+    "id": "PT-010",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Search by speciality, language, price, distance, accessibility and slot.",
+    "rationale": "Multiple constraints may apply.",
+    "test": "Apply all filters and show an empty state if no slot qualifies.",
+    "risk": "Unsuitable booking"
+  },
+  {
+    "id": "PT-011",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Book, change or cancel clinic, video, home and second-opinion appointments with waitlists and queue estimates.",
+    "rationale": "A reschedule should preserve the existing slot until confirmed.",
+    "test": "Race two requests for a single slot and accept one.",
+    "risk": "Double booking"
+  },
+  {
+    "id": "PT-012",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Record history, medicines, allergies, symptoms and patient questions with draft recovery.",
+    "rationale": "An omission differs from a denial.",
+    "test": "Resume intake and keep an unanswered allergy field unknown.",
+    "risk": "Invented negative"
+  },
+  {
+    "id": "PT-013",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Accept screened records and photos, licensed forms, reviewed preparation text and e-consent.",
+    "rationale": "Each instrument needs provenance.",
+    "test": "Reject an unsafe file and withhold unapproved translations.",
+    "risk": "Invalid intake"
+  },
+  {
+    "id": "PT-014",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Show signed visit text with a reviewed plain-language translation and permitted sources.",
+    "rationale": "Draft and released text have different authority.",
+    "test": "Verify no patient summary after saving only a draft. Compare released text with the signed version.",
+    "risk": "Premature disclosure"
+  },
+  {
+    "id": "PT-015",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Highlight authorised medicine changes, urgent instructions, follow-ups and referrals.",
+    "rationale": "The current plan should be explicit.",
+    "test": "Withdraw an earlier plan and remove it from active tasks.",
+    "risk": "Obsolete plan"
+  },
+  {
+    "id": "PT-016",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Challenge a signed statement and view the clinician’s reply.",
+    "rationale": "The issue needs its original context.",
+    "test": "Dispute C05 statement 1 and resolve it without changing the signed note.",
+    "risk": "Misrouted correction"
+  },
+  {
+    "id": "PT-017",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Separate reconciled medicines, reminders, refill requests and adherence.",
+    "rationale": "A reminder does not confirm administration.",
+    "test": "Dismiss a reminder and leave actual use unknown.",
+    "risk": "Incorrect history"
+  },
+  {
+    "id": "PT-018",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Require authorised allergy, interaction, cost, alternative and side-effect sources. Limit child instructions to the approved label or prescriber.",
+    "rationale": "Medication text needs specialist ownership.",
+    "test": "Remove the approved source and show no calculated instruction or automatic substitution.",
+    "risk": "Unsafe advice"
+  },
+  {
+    "id": "PT-019",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Track ordered, collected, received, processing, verified and released events when available.",
+    "rationale": "Progress is separate from permission to read.",
+    "test": "Hide unreleased values and never infer missing event times.",
+    "risk": "Result leakage"
+  },
+  {
+    "id": "PT-020",
+    "role": "Patient & proxy",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Display released values, units, reference context, reviewed explanations, questions and next steps.",
+    "rationale": "Comparability depends on context.",
+    "test": "Check the released fixture and block trends across incompatible units before pilot.",
+    "risk": "Misleading comparison"
+  },
+  {
+    "id": "PT-021",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Offer accessible reports, an imaging glossary and revocable sharing.",
+    "rationale": "Sharing one report should not expose the account.",
+    "test": "Expire a report link and retain owner access.",
+    "risk": "Excess disclosure"
+  },
+  {
+    "id": "PT-022",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Ingest authorised home and wearable measurements with units, targets and owned alerts.",
+    "rationale": "Late or duplicate readings need provenance.",
+    "test": "Replay one measurement and retain a single original timestamp.",
+    "risk": "Duplicate escalation"
+  },
+  {
+    "id": "PT-023",
+    "role": "Patient & proxy",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Separate preventive, screening, vaccination, pregnancy, growth, well-being, diet and activity plans by person.",
+    "rationale": "Household members have distinct plans.",
+    "test": "Switch profiles without carrying reminders across.",
+    "risk": "Wrong-person reminder"
+  },
+  {
+    "id": "PT-024",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Support opt-in emergency cards, revocable QR access and verified regional contacts and facilities.",
+    "rationale": "Only selected facts should be shared.",
+    "test": "Revoke the QR grant and suppress unverified contact details.",
+    "risk": "Inappropriate disclosure"
+  },
+  {
+    "id": "PT-025",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Separate estimates, receipts, payment plans, insurance and scheme decisions including PM-JAY where applicable.",
+    "rationale": "An estimate cannot promise benefits.",
+    "test": "Simulate an outage and show eligibility pending alongside the estimate.",
+    "risk": "False cover promise"
+  },
+  {
+    "id": "PT-026",
+    "role": "Patient & proxy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Offer a care directory, secure messaging, attachments and video with stated response times.",
+    "rationale": "A sender needs a receipt.",
+    "test": "Disconnect during send and show unsent until confirmed.",
+    "risk": "False delivery"
+  },
+  {
+    "id": "PT-027",
+    "role": "Patient & proxy",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Limit result questions to authorised evidence with citations and handoff.",
+    "rationale": "An assistant must respect its scope.",
+    "test": "Request a diagnosis or another record and generate no unsupported answer.",
+    "risk": "Unsupported interpretation"
+  },
+  {
+    "id": "PT-028",
+    "role": "Patient & proxy",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Collect experience, outcome and note accuracy feedback separately.",
+    "rationale": "Each answers a different question.",
+    "test": "Opt out of surveys and still challenge a statement.",
+    "risk": "Feedback bias"
+  },
+  {
+    "id": "DR-001",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Combine schedule, waiting room, panel, tasks, structured handoffs and batched notices.",
+    "rationale": "Work should survive shift changes.",
+    "test": "Keep a transfer pending until explicitly accepted.",
+    "risk": "Ownerless task"
+  },
+  {
+    "id": "DR-002",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Show dated sources for active problems, medicines, allergies, intake, gaps and outstanding results.",
+    "rationale": "A reviewer needs provenance.",
+    "test": "Show conflicting histories with dates and no automatic winner.",
+    "risk": "Chart distortion"
+  },
+  {
+    "id": "DR-003",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Support consented ambient capture, pause, redaction and downtime fallback.",
+    "rationale": "An outage should not force recording.",
+    "test": "Disconnect capture and retain an editable manual draft without audio upload.",
+    "risk": "Lost documentation"
+  },
+  {
+    "id": "DR-004",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Display each statement with access to the fictional conversation.",
+    "rationale": "A reviewer needs context.",
+    "test": "Open C05 and compare the request and qualification with statement 1.",
+    "risk": "Context loss"
+  },
+  {
+    "id": "DR-005",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Persist Keep, Flag and Edit decisions during partial review.",
+    "rationale": "Work may be interrupted.",
+    "test": "Save an edit and flag, reload and compare IDs and values.",
+    "risk": "Lost edits"
+  },
+  {
+    "id": "DR-006",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Present ranked suggestions with context, uncertainty and missing-source states.",
+    "rationale": "A match can point to the wrong line.",
+    "test": "Inspect matched and unmatched cases and confirm neither approves itself.",
+    "risk": "Automation bias"
+  },
+  {
+    "id": "DR-007",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Expose omissions for explicit review, severity and disposition.",
+    "rationale": "A checklist can miss absent content.",
+    "test": "Deny signature with the omission check unset. Test severity routing separately.",
+    "risk": "Silent omission"
+  },
+  {
+    "id": "DR-008",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Confirm sensitive statements explicitly and offer decision before reveal.",
+    "rationale": "Independent judgement should be observable.",
+    "test": "Omit confirmation and expect refusal. In blind mode withhold hints until a decision.",
+    "risk": "Unexamined acceptance"
+  },
+  {
+    "id": "DR-009",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Compare versions, reject stale writes and recheck copied text.",
+    "rationale": "A prior decision cannot authorise changed text.",
+    "test": "Save in two tabs and block the stale replacement.",
+    "risk": "Stale signature"
+  },
+  {
+    "id": "DR-010",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Require complete unflagged review, attestation and omission check before locking a signed note.",
+    "rationale": "Saving alone must not authorise release.",
+    "test": "Try signing with a flag, resolve it, sign and reject later edits.",
+    "risk": "Mutable record"
+  },
+  {
+    "id": "DR-011",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Disclose draft origin, reviewer, time and separate correction threads.",
+    "rationale": "A revision should preserve the original.",
+    "test": "Reply to a challenge and compare signed text before and after.",
+    "risk": "Lost accountability"
+  },
+  {
+    "id": "DR-012",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Version SOAP, history and physical, progress, procedure, discharge, referral, certificate, consent and instruction templates.",
+    "rationale": "Document types vary.",
+    "test": "Change forms and flag unmapped fields.",
+    "risk": "Silent field loss"
+  },
+  {
+    "id": "DR-013",
+    "role": "Clinician",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Restrict speciality packs to approved scopes and versions.",
+    "rationale": "A retired template may contain outdated prompts.",
+    "test": "Open a withdrawn template and recheck content before migration.",
+    "risk": "Wrong template"
+  },
+  {
+    "id": "DR-014",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Coordinate laboratory, imaging, procedure and referral orders with duplicate, preparation and price checks.",
+    "rationale": "Retries should be safe.",
+    "test": "Replay a delayed submission and confirm one external reference.",
+    "risk": "Repeat order"
+  },
+  {
+    "id": "DR-015",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Require specialist prescribing checks for allergy, interactions, dose, organ function, pregnancy, children, formulary and restricted items.",
+    "rationale": "Unavailable context must remain visible.",
+    "test": "Disable the external checker and block unreviewed dispatch.",
+    "risk": "Unsafe order"
+  },
+  {
+    "id": "DR-016",
+    "role": "Clinician",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Prioritise urgent results and track acknowledgement, timers and escalation.",
+    "rationale": "Visibility alone cannot assign responsibility.",
+    "test": "Verify that viewing never unblocks urgent release. Check the acting role on acknowledgement.",
+    "risk": "Missed result"
+  },
+  {
+    "id": "DR-017",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Compare changes, review explanations and restrict bulk actions to eligible results.",
+    "rationale": "Sensitive items need individual review.",
+    "test": "Leave every held or urgent item outside a mixed batch.",
+    "risk": "Unintended release"
+  },
+  {
+    "id": "DR-018",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Present dated guidance, alternatives, alert rationale and override reasons.",
+    "rationale": "Accountability belongs to the reviewer.",
+    "test": "Withdraw guidance and verify no automatic order follows.",
+    "risk": "Stale guidance"
+  },
+  {
+    "id": "DR-019",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Route consultations, video, transitions and reviewed assisted replies to named recipients.",
+    "rationale": "A draft should stay private.",
+    "test": "Block an unapproved reply and retain failed referrals.",
+    "risk": "Unreviewed communication"
+  },
+  {
+    "id": "DR-020",
+    "role": "Clinician",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Link coding suggestions to signed evidence.",
+    "rationale": "A code asserts a source fact.",
+    "test": "Remove the evidence and invalidate the pending suggestion.",
+    "risk": "Unsupported charge"
+  },
+  {
+    "id": "DR-021",
+    "role": "Clinician",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Offer private review time, after-hours work, flags, edits and voluntary workload feedback.",
+    "rationale": "Learning must remain non-punitive.",
+    "test": "Deny an administrator an individual productivity ranking.",
+    "risk": "Surveillance"
+  },
+  {
+    "id": "DR-022",
+    "role": "Clinician",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Require supervision, co-signature and separately approved teaching material.",
+    "rationale": "Teaching access cannot grant signing rights.",
+    "test": "Reject an unsupervised trainee signature.",
+    "risk": "Unauthorised signature"
+  },
+  {
+    "id": "LAB-001",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Reconcile HL7 v2 and FHIR orders with walk-in, home and referral entries.",
+    "rationale": "Requests may arrive by two routes.",
+    "test": "Submit twice through different channels and reconcile one record.",
+    "risk": "Duplicate order"
+  },
+  {
+    "id": "LAB-002",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Version the local catalogue, LOINC, specimen metadata, limits, time, cost, method and intervals.",
+    "rationale": "Historical context must persist.",
+    "test": "Revise one entry and keep prior report context intact.",
+    "risk": "Wrong mapping"
+  },
+  {
+    "id": "LAB-003",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Require two approved identity checks and consent before label issuance.",
+    "rationale": "Labels must bind to the correct order.",
+    "test": "Supply a mismatch and issue no barcode or RFID label.",
+    "risk": "Misidentification"
+  },
+  {
+    "id": "LAB-004",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Limit local guidance to authorised versions, including paediatric content.",
+    "rationale": "Specialists own operational details.",
+    "test": "Withdraw approval and suppress guidance.",
+    "risk": "Unapproved instruction"
+  },
+  {
+    "id": "LAB-005",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Track home assignments, timestamps, exceptions and permitted location evidence.",
+    "rationale": "Traceability should minimise tracking.",
+    "test": "Deny location consent and retain the exception without coordinates.",
+    "risk": "Excess tracking"
+  },
+  {
+    "id": "LAB-006",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Record receipt against one order separately from collection and verification.",
+    "rationale": "Receipt cannot prove earlier events.",
+    "test": "Receive once and reject a duplicate with the same version.",
+    "risk": "Repeated receipt"
+  },
+  {
+    "id": "LAB-007",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Capture identity, suitability and transport exceptions with linked replacement requests.",
+    "rationale": "A rejection needs a disposition.",
+    "test": "Hold a mislabelled fixture and route a replacement task.",
+    "risk": "Lost rejection"
+  },
+  {
+    "id": "LAB-008",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Record parent-child lineage, custody, location and disposition.",
+    "rationale": "Derived records need history.",
+    "test": "Trace a synthetic split and flag a missing transfer receipt.",
+    "risk": "Custody gap"
+  },
+  {
+    "id": "LAB-009",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Isolate instrument messages behind adapters with scoped worklists.",
+    "rationale": "Unknown senders must not alter results.",
+    "test": "Quarantine an unknown sender without updating the worklist.",
+    "risk": "Wrong attribution"
+  },
+  {
+    "id": "LAB-010",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Require provenance for add-on, reflex, manual and point-of-care entries.",
+    "rationale": "Every path needs an author.",
+    "test": "Reject an unattributed entry.",
+    "risk": "Untraceable value"
+  },
+  {
+    "id": "LAB-011",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Track lot, expiry, asset, calibration, method and uncertainty metadata.",
+    "rationale": "Reviewers need provenance.",
+    "test": "Hold an item linked to a retired method for local review.",
+    "risk": "Obsolete method"
+  },
+  {
+    "id": "LAB-012",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Display approved quality evidence, proficiency assessments and downtime decisions.",
+    "rationale": "Clearance requires human accountability.",
+    "test": "Withhold current clearance when the quality feed is unavailable.",
+    "risk": "False assurance"
+  },
+  {
+    "id": "LAB-013",
+    "role": "Laboratory",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Separate chemistry, haematology, coagulation, immunoassay, microbiology, molecular, pathology, cytology and blood bank reporting permissions.",
+    "rationale": "Each discipline has distinct authority.",
+    "test": "Refuse approval outside the reviewer’s assigned profile.",
+    "risk": "Cross-discipline error"
+  },
+  {
+    "id": "LAB-014",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Keep proposed automated checks, change flags and anomaly cues separate from release.",
+    "rationale": "A passing rule cannot be its own authoriser.",
+    "test": "Show no value to a patient after a passing advisory check alone.",
+    "risk": "Premature release"
+  },
+  {
+    "id": "LAB-015",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Reject skipped, repeated and stale changes across ordered, received, verified and released states.",
+    "rationale": "Timeline entries must represent commits.",
+    "test": "Attempt release from ordered and confirm no timeline change.",
+    "risk": "Invalid transition"
+  },
+  {
+    "id": "LAB-016",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Hold urgent results for clinician acknowledgement. Plan timed read-back and escalation records.",
+    "rationale": "An inbox view does not accept responsibility.",
+    "test": "Block urgent release until acknowledged. Test escalation separately before pilot.",
+    "risk": "Missed handoff"
+  },
+  {
+    "id": "LAB-017",
+    "role": "Laboratory",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Require authorised sign-out and reason-coded amendments with recipient notifications.",
+    "rationale": "Corrections need an audience.",
+    "test": "Amend a release and preserve both versions and two tracked notifications.",
+    "risk": "Stale report"
+  },
+  {
+    "id": "LAB-018",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Export accessible PDF and linked FHIR DiagnosticReport and Observation records.",
+    "rationale": "A summary must match its source.",
+    "test": "Compare units, references and versions across exports.",
+    "risk": "Divergent export"
+  },
+  {
+    "id": "LAB-019",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Apply reviewed release preferences, sensitivity exceptions and timed holds.",
+    "rationale": "Delays need an accountable owner.",
+    "test": "Require a hold reason and expiry before accepting a delay.",
+    "risk": "Indefinite hold"
+  },
+  {
+    "id": "LAB-020",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Control policies, competence, incidents, corrective actions and handovers.",
+    "rationale": "Quality decisions need attribution.",
+    "test": "Retire a policy and preserve its version on prior approvals.",
+    "risk": "Lost evidence"
+  },
+  {
+    "id": "LAB-021",
+    "role": "Laboratory",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Track rejection, repeat, turnaround, escalation, quality, stock, waste and asset indicators.",
+    "rationale": "Aggregates require source counts.",
+    "test": "Reconcile event IDs without counting retries twice.",
+    "risk": "Misleading dashboard"
+  },
+  {
+    "id": "LAB-022",
+    "role": "Laboratory",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Check drafted comments against results, units and prior records. Escalate identity discrepancies.",
+    "rationale": "Narrative text can outlive a source.",
+    "test": "Amend a result and invalidate its pending commentary.",
+    "risk": "Unsupported interpretation"
+  },
+  {
+    "id": "NR-001",
+    "role": "Nursing",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Record attributed observations, units, intake, output, wound assessments and corrections.",
+    "rationale": "Values need provenance.",
+    "test": "Correct an entry and retain its original and the reason.",
+    "risk": "Silent overwrite"
+  },
+  {
+    "id": "NR-002",
+    "role": "Nursing",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Connect medication records to approved identity and five-rights barcode checks.",
+    "rationale": "Scanning alone cannot authorise action.",
+    "test": "Block a conflicting patient reference without recording completion.",
+    "risk": "Wrong record"
+  },
+  {
+    "id": "NR-003",
+    "role": "Nursing",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Track tasks, handoff, patient education and escalation across shifts.",
+    "rationale": "Responsibility needs explicit acceptance.",
+    "test": "Leave an unanswered handoff visible to its sender.",
+    "risk": "Dropped task"
+  },
+  {
+    "id": "NR-004",
+    "role": "Nursing",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Version specialist-approved triage, fall and pressure-injury forms.",
+    "rationale": "Incomplete forms should stay incomplete.",
+    "test": "Omit a required field and withhold a final score.",
+    "risk": "False reassurance"
+  },
+  {
+    "id": "RX-001",
+    "role": "Pharmacy",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Route signed orders with formulary, interaction and utilisation evidence.",
+    "rationale": "A discontinued order must be inactive.",
+    "test": "Withdraw an order during review and invalidate approval.",
+    "risk": "Superseded order"
+  },
+  {
+    "id": "RX-002",
+    "role": "Pharmacy",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Require reasons and authority for substitution, preparation status or restricted-stock changes.",
+    "rationale": "Stock movement cannot confer authority.",
+    "test": "Deny an unsupported substitution without changing both histories.",
+    "risk": "Unapproved change"
+  },
+  {
+    "id": "RX-003",
+    "role": "Pharmacy",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Version translated labels and separate counselling from receipt.",
+    "rationale": "Printing does not confirm understanding.",
+    "test": "Invalidate obsolete print jobs and keep counselling pending.",
+    "risk": "Obsolete label"
+  },
+  {
+    "id": "RX-004",
+    "role": "Pharmacy",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Track lots, expiry, returns and controlled-record reconciliation.",
+    "rationale": "Returns require disposition.",
+    "test": "Replay one return and confirm one movement.",
+    "risk": "Inventory drift"
+  },
+  {
+    "id": "FD-001",
+    "role": "Front desk",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Reconcile identity before check-in and route duplicates for separate review.",
+    "rationale": "Similar names need distinct records.",
+    "test": "Register matching names with distinct IDs and preserve both.",
+    "risk": "Wrong person"
+  },
+  {
+    "id": "FD-002",
+    "role": "Front desk",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Capture purpose-specific receipts and accessible refusals.",
+    "rationale": "Optional processing needs a choice.",
+    "test": "Decline recording and complete queue entry.",
+    "risk": "Coercion"
+  },
+  {
+    "id": "FD-003",
+    "role": "Front desk",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Apply appointment rules, waitlists and private queue tokens.",
+    "rationale": "Public displays need minimal data.",
+    "test": "Reassign a token without exposing a name or diagnosis.",
+    "risk": "Public disclosure"
+  },
+  {
+    "id": "FD-004",
+    "role": "Front desk",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Reconcile payer status and payment receipts without holding card data.",
+    "rationale": "Uncertain charges need investigation.",
+    "test": "Timeout leaves one pending payment reference.",
+    "risk": "Duplicate charge"
+  },
+  {
+    "id": "RAD-001",
+    "role": "Imaging",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Reconcile modality worklists and DICOM studies with order and subject.",
+    "rationale": "Studies need correct ownership.",
+    "test": "Reject a mismatched study before attachment.",
+    "risk": "Wrong study"
+  },
+  {
+    "id": "RAD-002",
+    "role": "Imaging",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Assign and acknowledge flagged imaging reports.",
+    "rationale": "Clinical acceptance differs from delivery.",
+    "test": "Reassign an unanswered finding and retain elapsed time.",
+    "risk": "Unseen finding"
+  },
+  {
+    "id": "RAD-003",
+    "role": "Imaging",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Retrieve authorised PACS links with structured reports and exposure metadata.",
+    "rationale": "Readers need source context.",
+    "test": "Disable imaging access and show retrieval failure separately from report status.",
+    "risk": "Missing evidence"
+  },
+  {
+    "id": "RAD-004",
+    "role": "Imaging",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Route second-reader annotations to an independent specialist.",
+    "rationale": "An annotation cannot certify a finding.",
+    "test": "Remove image access and block automatic acceptance.",
+    "risk": "Over-reliance"
+  },
+  {
+    "id": "BILL-001",
+    "role": "Revenue cycle",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Link charges to signed evidence and a versioned tariff.",
+    "rationale": "Charges need inspectable support.",
+    "test": "Reproduce a disputed charge against its original tariff.",
+    "risk": "Unsupported fee"
+  },
+  {
+    "id": "BILL-002",
+    "role": "Revenue cycle",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Reconcile eligibility, scheme packages and claim responses.",
+    "rationale": "Transmission failure differs from denial.",
+    "test": "Retry an uncertain submission and match one external ID.",
+    "risk": "Duplicate claim"
+  },
+  {
+    "id": "BILL-003",
+    "role": "Revenue cycle",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Track appeals, denial reasons, adjustments and itemised statements.",
+    "rationale": "Corrections must retain the original.",
+    "test": "Reconcile an adjusted line with its opening balance.",
+    "risk": "Hidden adjustment"
+  },
+  {
+    "id": "OPS-001",
+    "role": "Operations",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Assign incidents to an accepting owner.",
+    "rationale": "Closure requires disposition.",
+    "test": "Refuse closure without accountable acceptance.",
+    "risk": "Orphaned incident"
+  },
+  {
+    "id": "OPS-002",
+    "role": "Operations",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Show site capacity, staffing, queues and throughput by time window.",
+    "rationale": "Metrics need current denominators.",
+    "test": "Delay a feed and mark the display stale.",
+    "risk": "Old capacity"
+  },
+  {
+    "id": "OPS-003",
+    "role": "Operations",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Restrict stock and quality reports to aggregate records.",
+    "rationale": "Planning does not need notes.",
+    "test": "Export trends without identifiers or encounter text.",
+    "risk": "Disclosure"
+  },
+  {
+    "id": "IT-001",
+    "role": "IT administration",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Provision expiring roles via SSO and SCIM.",
+    "rationale": "Offboarding must close access.",
+    "test": "Disable a test identity and reject its next privileged request.",
+    "risk": "Residual privilege"
+  },
+  {
+    "id": "IT-002",
+    "role": "IT administration",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Run recovery drills with independent reconciliation.",
+    "rationale": "A backup needs a restore test.",
+    "test": "Restore privately and compare signed records and audit links.",
+    "risk": "Undetected loss"
+  },
+  {
+    "id": "IT-003",
+    "role": "IT administration",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Track vendor regions, access, expiry and exit plans.",
+    "rationale": "Dependencies require fallbacks.",
+    "test": "Expire an approval and stop new transfers while preserving manual review.",
+    "risk": "Vendor exposure"
+  },
+  {
+    "id": "GOV-001",
+    "role": "Governance",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Show audit metadata and chain integrity without clinical content.",
+    "rationale": "Oversight should minimise exposure.",
+    "test": "Inspect a signing event and find no transcript or edited text in the response.",
+    "risk": "Excess access"
+  },
+  {
+    "id": "GOV-002",
+    "role": "Governance",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Provide a global source-assistance switch preserving manual review.",
+    "rationale": "A failing feature should be removable.",
+    "test": "Disable suggestions and reload an editable draft.",
+    "risk": "Automation dependence"
+  },
+  {
+    "id": "GOV-003",
+    "role": "Governance",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Record hazards, model approvals, dissent and accountable owners.",
+    "rationale": "Open hazards need review.",
+    "test": "Reject material hazard closure without a reviewer.",
+    "risk": "Unowned hazard"
+  },
+  {
+    "id": "RES-001",
+    "role": "Research & teaching",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Separate synthetic benchmark results from participant outcomes.",
+    "rationale": "Matching and human performance differ.",
+    "test": "Reproduce counts without attributing benefits to clinicians.",
+    "risk": "Inflated claim"
+  },
+  {
+    "id": "RES-002",
+    "role": "Research & teaching",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Scope teaching exports separately from operational use.",
+    "rationale": "Secondary use needs a decision.",
+    "test": "Reject an export outside the approved study.",
+    "risk": "Unauthorised reuse"
+  },
+  {
+    "id": "RES-003",
+    "role": "Research & teaching",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Manage masked assignments, adjudication and withdrawals.",
+    "rationale": "Missing data differ from exclusions.",
+    "test": "Withdraw a case and regenerate the inclusion count with a reason.",
+    "risk": "Selection bias"
+  },
+  {
+    "id": "PH-001",
+    "role": "Public health",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Require reviewer approval and a current reporting basis per disclosure.",
+    "rationale": "Destinations need a field boundary.",
+    "test": "Remove approval and block a pending transfer.",
+    "risk": "Excess disclosure"
+  },
+  {
+    "id": "PH-002",
+    "role": "Public health",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Track accepted, rejected and corrected registry events.",
+    "rationale": "A send attempt cannot confirm receipt.",
+    "test": "Keep rejected submissions open for reconciliation.",
+    "risk": "Lost report"
+  },
+  {
+    "id": "PH-003",
+    "role": "Public health",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Reconcile approved immunisation and national health feeds.",
+    "rationale": "Repeat imports must be safe.",
+    "test": "Replay one incoming record without duplicating it.",
+    "risk": "Duplicate history"
+  },
+  {
+    "id": "CHW-001",
+    "role": "Community care",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Limit encrypted offline records to assigned visits with expiry.",
+    "rationale": "A device may leave its user’s control.",
+    "test": "Expire an assignment and deny access after the permitted interval.",
+    "risk": "Device exposure"
+  },
+  {
+    "id": "CHW-002",
+    "role": "Community care",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Track visits, interpreter needs and referral acceptance.",
+    "rationale": "Responsibility must survive refusal.",
+    "test": "Decline a transfer and retain the original owner.",
+    "risk": "Orphaned visit"
+  },
+  {
+    "id": "CHW-003",
+    "role": "Community care",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Queue field changes with conflict resolution.",
+    "rationale": "Two workers may update the same record.",
+    "test": "Reconnect after a competing edit and require reconciliation.",
+    "risk": "Lost field update"
+  },
+  {
+    "id": "AI-001",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Gate multilingual audio ingestion on active permission with a non-recording fallback.",
+    "rationale": "Access must precede capture.",
+    "test": "Decline consent and confirm no audio job exists.",
+    "risk": "Unauthorised capture"
+  },
+  {
+    "id": "AI-002",
+    "role": "Verification",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Record timed turns, uncertain speakers and code-switching for human correction.",
+    "rationale": "Misattribution can change meaning.",
+    "test": "Switch speaker mid-sentence and expose uncertain boundaries.",
+    "risk": "Wrong speaker"
+  },
+  {
+    "id": "AI-003",
+    "role": "Verification",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Validate structured generated notes with model, prompt hash, version and source IDs.",
+    "rationale": "A draft needs lineage.",
+    "test": "Reject a generated statement tied to a missing turn.",
+    "risk": "Broken provenance"
+  },
+  {
+    "id": "AI-004",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Separate claims into independently reviewable units retaining original offsets.",
+    "rationale": "Compound sentences can hide mixed support.",
+    "test": "Split a two-fact fixture and show independent decisions before enabling free text.",
+    "risk": "Merged evidence"
+  },
+  {
+    "id": "AI-005",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Rank candidates with word overlap, TF–IDF and BM25 independently of labels.",
+    "rationale": "Comparison needs common inputs.",
+    "test": "Change expected labels only and verify identical rankings.",
+    "risk": "Label leakage"
+  },
+  {
+    "id": "AI-006",
+    "role": "Verification",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Evaluate dense, hybrid, cross-encoder and entailment models behind versioned interfaces.",
+    "rationale": "Complex models need evidence of added value.",
+    "test": "Run a frozen comparison only with available model artefacts. Mark absent providers unavailable.",
+    "risk": "Fictitious scores"
+  },
+  {
+    "id": "AI-007",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Include later qualifications and corrections in the candidate set.",
+    "rationale": "One line can miss a limiting condition.",
+    "test": "For C05 claim 1 return lines 3 and 4 and mark Dropped condition.",
+    "risk": "False guarantee"
+  },
+  {
+    "id": "AI-008",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Distinguish support, contradiction, changed fact, addition, dropped condition, missing source, conflict and ambiguity.",
+    "rationale": "A single score would hide different failures.",
+    "test": "Run one fixture per state and require manual disposition in every case.",
+    "risk": "Overconfident label"
+  },
+  {
+    "id": "AI-009",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Flag negations, uncertainty, corrections, dates, quantities, frequency, side, medicine, dose, route, allergy, pregnancy, units and consent.",
+    "rationale": "Sensitive terms warrant deliberate checks.",
+    "test": "Test each cue and verify a marked item needs explicit confirmation.",
+    "risk": "Missed qualifier"
+  },
+  {
+    "id": "AI-010",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Abstain when no shared evidence is found and display conflicting evidence independently.",
+    "rationale": "No match differs from disagreement.",
+    "test": "Compare an unrelated claim with a corrected day and verify distinct states.",
+    "risk": "Fabricated support"
+  },
+  {
+    "id": "AI-011",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Audit reverse coverage and classify missing issues by reviewed severity.",
+    "rationale": "Claim matching cannot detect every absent concern.",
+    "test": "Remove a unique concern and check the uncovered turn remains available for review.",
+    "risk": "Omitted concern"
+  },
+  {
+    "id": "AI-012",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Show numerical confidence only after independent calibration and drift checks.",
+    "rationale": "Similarity is not a probability of support.",
+    "test": "Load an uncalibrated model and suppress confidence percentages.",
+    "risk": "False precision"
+  },
+  {
+    "id": "AI-013",
+    "role": "Verification",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Monitor by language and speciality with blinded review and rollback authority.",
+    "rationale": "A global average can obscure local failures.",
+    "test": "Trigger a simulated subgroup review and hold promotion pending resolution.",
+    "risk": "Silent drift"
+  },
+  {
+    "id": "AI-014",
+    "role": "Verification",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Treat all input content as data and deny tool actions requested by a transcript.",
+    "rationale": "Quoted speech must not change permissions.",
+    "test": "Include an instruction-like phrase in a fixture and verify no state mutation.",
+    "risk": "Unintended action"
+  },
+  {
+    "id": "DATA-001",
+    "role": "Interoperability",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Maintain stable subject, encounter, statement and source identifiers across versions.",
+    "rationale": "References must survive edits.",
+    "test": "Reload a correction and resolve its original statement without text matching.",
+    "risk": "Broken linkage"
+  },
+  {
+    "id": "DATA-002",
+    "role": "Interoperability",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Separate reviewer provenance, model run, decision, consent and access event records.",
+    "rationale": "Different questions need different evidence.",
+    "test": "Trace one release to its inputs, signer, permission and version.",
+    "risk": "Incomplete lineage"
+  },
+  {
+    "id": "DATA-003",
+    "role": "Interoperability",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Validate outbound FHIR R4 bundles against approved destination profiles and local requirements.",
+    "rationale": "A resource name alone cannot ensure compatibility.",
+    "test": "Reject an unresolved subject reference and retain the validation report.",
+    "risk": "Invalid exchange"
+  },
+  {
+    "id": "DATA-004",
+    "role": "Interoperability",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Version LOINC, SNOMED CT, ICD, UCUM and authorised regional drug dictionaries.",
+    "rationale": "Mappings can change over time.",
+    "test": "Retire a mapping without changing historic results.",
+    "risk": "Terminology drift"
+  },
+  {
+    "id": "DATA-005",
+    "role": "Interoperability",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Constrain SMART, OAuth and OpenID launches by issuer, audience and scope.",
+    "rationale": "A user session alone cannot authorise transfer.",
+    "test": "Deny a scope mismatch and retain a minimal audit event.",
+    "risk": "Excess scope"
+  },
+  {
+    "id": "DATA-006",
+    "role": "Interoperability",
+    "priority": "P1",
+    "status": "external",
+    "requirement": "Reconcile HL7 messages, DICOMweb, payer APIs and webhooks using stable event IDs.",
+    "rationale": "Asynchronous deliveries may repeat.",
+    "test": "Replay a notification and apply the business action once.",
+    "risk": "Duplicate change"
+  },
+  {
+    "id": "DATA-007",
+    "role": "Interoperability",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Route uncertain patient matches for independent merge and reversible unmerge review.",
+    "rationale": "Matching errors can span several visits.",
+    "test": "Reverse a synthetic merge and restore every original reference.",
+    "risk": "Cross-record contamination"
+  },
+  {
+    "id": "DATA-008",
+    "role": "Interoperability",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Define offline version checks, visible conflicts and revocation precedence.",
+    "rationale": "Stale changes must not restore permission.",
+    "test": "Synchronise an old grant after revocation and retain revocation.",
+    "risk": "Restored access"
+  },
+  {
+    "id": "DATA-009",
+    "role": "Interoperability",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Specify retention, deletion, legal holds and de-identification per data class.",
+    "rationale": "One rule cannot cover every artefact.",
+    "test": "Process a mixed deletion request and preserve only items with a recorded hold.",
+    "risk": "Over-retention"
+  },
+  {
+    "id": "DATA-010",
+    "role": "Interoperability",
+    "priority": "P2",
+    "status": "external",
+    "requirement": "Fence bulk exports by region, purpose and minimum fields.",
+    "rationale": "Large exports require independent approval.",
+    "test": "Reject a transfer outside the configured region.",
+    "risk": "Unapproved transfer"
+  },
+  {
+    "id": "SEC-001",
+    "role": "Security",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Enforce authenticated role boundaries and object-level organisation and subject checks.",
+    "rationale": "User interface visibility cannot authorise a request.",
+    "test": "Deny cross-role writes and add cross-tenant tests before any shared deployment.",
+    "risk": "Record exposure"
+  },
+  {
+    "id": "SEC-002",
+    "role": "Security",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Require expiring sessions, request forgery protection and explicit logout.",
+    "rationale": "A stale tab must lose write access.",
+    "test": "Attempt a mutation without its request token and after logout. Reject both.",
+    "risk": "Session misuse"
+  },
+  {
+    "id": "SEC-003",
+    "role": "Security",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Restrict emergency access by reason, expiry and independent review.",
+    "rationale": "Exceptional access needs a record.",
+    "test": "Expire a temporary grant and generate an oversight task.",
+    "risk": "Permanent override"
+  },
+  {
+    "id": "SEC-004",
+    "role": "Security",
+    "priority": "P0",
+    "status": "external",
+    "requirement": "Use managed encryption and rotation for transport, storage and protected fields.",
+    "rationale": "Production data needs dedicated key management.",
+    "test": "Rotate a test key and verify current access and controlled recovery.",
+    "risk": "Key loss"
+  },
+  {
+    "id": "SEC-005",
+    "role": "Security",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Keep audit events append-only with tamper checks and independent protected copies.",
+    "rationale": "Local administrators may control the store.",
+    "test": "Detect a changed fixture link and verify off-host retention before pilot.",
+    "risk": "Audit tampering"
+  },
+  {
+    "id": "SEC-006",
+    "role": "Security",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Quarantine future attachments and apply size, content, authorisation and retention rules.",
+    "rationale": "Files widen the data boundary.",
+    "test": "Reject unsupported content before making any preview available.",
+    "risk": "Unsafe attachment"
+  },
+  {
+    "id": "SEC-007",
+    "role": "Security",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Maintain dependency inventory, release checks and reviewed exceptions.",
+    "rationale": "A release must explain its supply chain.",
+    "test": "Flag an unresolved dependency finding and block promotion.",
+    "risk": "Untracked dependency"
+  },
+  {
+    "id": "SEC-008",
+    "role": "Security",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Rehearse incident containment, recovery and independent security assessment.",
+    "rationale": "A response plan needs a test.",
+    "test": "Run a fictional incident and record owner, decision times and recovery evidence.",
+    "risk": "Unrehearsed recovery"
+  },
+  {
+    "id": "CMP-001",
+    "role": "Compliance",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Review intended use and classification per feature and jurisdiction before deployment.",
+    "rationale": "Regulatory conclusions depend on actual use.",
+    "test": "Change an intended use and reopen the local assessment.",
+    "risk": "Scope drift"
+  },
+  {
+    "id": "CMP-002",
+    "role": "Compliance",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Complete a privacy impact assessment covering minors, rights, vendors and transfers.",
+    "rationale": "A checklist does not establish lawful use.",
+    "test": "Submit a new data flow and withhold clearance pending counsel review.",
+    "risk": "Unexamined processing"
+  },
+  {
+    "id": "CMP-003",
+    "role": "Compliance",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Require a clinical safety case with hazard evidence and residual-risk acceptance.",
+    "rationale": "A test pass cannot approve clinical use.",
+    "test": "Leave a serious hazard unresolved and deny rollout.",
+    "risk": "Unaccepted risk"
+  },
+  {
+    "id": "CMP-004",
+    "role": "Compliance",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Map breach review obligations to named local counsel and incident owners.",
+    "rationale": "Timing and recipients require a reviewed local assessment.",
+    "test": "Trigger a fictional incident and show unresolved notification decisions.",
+    "risk": "Late review"
+  },
+  {
+    "id": "CMP-005",
+    "role": "Compliance",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Register model versions, authorised uses, disclosure and contest routes.",
+    "rationale": "Users need a way to challenge automation.",
+    "test": "Withdraw a version and show its manual fallback and change record.",
+    "risk": "Uncontrolled model"
+  },
+  {
+    "id": "CMP-006",
+    "role": "Compliance",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Review subcontractor training, deletion and exit terms before processing.",
+    "rationale": "Secondary uses require separate authorisation.",
+    "test": "Reject a contract lacking approved restrictions.",
+    "risk": "Vendor reuse"
+  },
+  {
+    "id": "UX-001",
+    "role": "Design",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Use readable interface type, tabular numerals and restrained display lettering.",
+    "rationale": "Clinical content must stay legible.",
+    "test": "Check a dense result and a long name at phone width without clipped values.",
+    "risk": "Misread data"
+  },
+  {
+    "id": "UX-002",
+    "role": "Design",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Pair each clinical status with a label and a non-colour marker.",
+    "rationale": "Colour alone may be unavailable.",
+    "test": "Remove colour and distinguish pending, disputed and released items.",
+    "risk": "Ambiguous state"
+  },
+  {
+    "id": "UX-003",
+    "role": "Design",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Expose keyboard focus, meaningful names, dialog return and text errors.",
+    "rationale": "Every critical action needs an accessible route.",
+    "test": "Complete a four-claim review without a pointer and return from each dialog.",
+    "risk": "Keyboard trap"
+  },
+  {
+    "id": "UX-004",
+    "role": "Design",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Test contrast, 200% text, 44-pixel targets and reduced motion.",
+    "rationale": "Visual checks at one size miss failures.",
+    "test": "Zoom to 200%, request reduced motion and measure critical controls.",
+    "risk": "Inaccessible action"
+  },
+  {
+    "id": "UX-005",
+    "role": "Design",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Support right-to-left layouts, Devanagari, Urdu, Arabic and mixed numerals.",
+    "rationale": "Script direction can reorder values.",
+    "test": "Switch direction and verify IDs, units and decimals retain their intended order.",
+    "risk": "Reversed number"
+  },
+  {
+    "id": "UX-006",
+    "role": "Design",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Offer patient, clinician and laboratory densities with dark and high-contrast variants.",
+    "rationale": "Tasks differ in reading distance and input mode.",
+    "test": "Compare enlarged and compact views using the same pending item.",
+    "risk": "Hidden context"
+  },
+  {
+    "id": "UX-007",
+    "role": "Design",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Provide reviewed plain-language, narrated and captioned alternatives.",
+    "rationale": "Readers need more than a literal translation.",
+    "test": "Run a teach-back task and record misunderstandings by language.",
+    "risk": "Exclusion"
+  },
+  {
+    "id": "EVAL-001",
+    "role": "Evaluation",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Reproduce the original 48-statement benchmark separately from expanded methods.",
+    "rationale": "A changed method needs a stable comparator.",
+    "test": "Recompute 43 and 42 first matches and the original 3 of 6 missing-condition matches.",
+    "risk": "Baseline drift"
+  },
+  {
+    "id": "EVAL-002",
+    "role": "Evaluation",
+    "priority": "P0",
+    "status": "proposed",
+    "requirement": "Freeze unseen cases and independent blinded annotations before tuning.",
+    "rationale": "Development data cannot estimate generalisation.",
+    "test": "Detect case reuse and reject overlap with the evaluation split.",
+    "risk": "Contamination"
+  },
+  {
+    "id": "EVAL-003",
+    "role": "Evaluation",
+    "priority": "P1",
+    "status": "partial",
+    "requirement": "Measure agreement before adjudication and retain disagreements.",
+    "rationale": "Consensus may hide uncertainty.",
+    "test": "Compare a known annotation pair and preserve both original labels.",
+    "risk": "Suppressed disagreement"
+  },
+  {
+    "id": "EVAL-004",
+    "role": "Evaluation",
+    "priority": "P1",
+    "status": "partial",
+    "requirement": "Report retrieval, verification, abstention and omission results separately with uncertainty.",
+    "rationale": "Different errors have different denominators.",
+    "test": "Check a no-answer fixture never counts as a verified positive.",
+    "risk": "Inflated accuracy"
+  },
+  {
+    "id": "EVAL-005",
+    "role": "Evaluation",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Preregister balanced linked and plain reviews with joint timing and detection analysis.",
+    "rationale": "Speed alone can reward missed errors.",
+    "test": "Simulate both orders and compare time, misses and false alarms together.",
+    "risk": "Misleading endpoint"
+  },
+  {
+    "id": "EVAL-006",
+    "role": "Evaluation",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Require consent, governance approval and debrief for wrong-link or seeded research probes.",
+    "rationale": "Deliberate errors require isolation.",
+    "test": "Disable study mode and verify no probe appears in operational data.",
+    "risk": "Undisclosed manipulation"
+  },
+  {
+    "id": "EVAL-007",
+    "role": "Evaluation",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Plan subgroup, workload, calibration and sensitivity analyses with disclosure controls.",
+    "rationale": "Small samples can identify participants.",
+    "test": "Suppress a sparse subgroup and report the missing denominator explicitly.",
+    "risk": "Re-identification"
+  },
+  {
+    "id": "ENG-001",
+    "role": "Engineering",
+    "priority": "P0",
+    "status": "implemented",
+    "requirement": "Keep persistence, API transport, interface and retrieval in separate modules.",
+    "rationale": "Tests need isolated boundaries.",
+    "test": "Run ranking tests without the server or browser.",
+    "risk": "Tight coupling"
+  },
+  {
+    "id": "ENG-002",
+    "role": "Engineering",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Apply migrations and atomic version-checked domain changes alongside audit events.",
+    "rationale": "Partial writes break trust in history.",
+    "test": "Repeat migrations and roll back a simulated interrupted mutation.",
+    "risk": "Split transaction"
+  },
+  {
+    "id": "ENG-003",
+    "role": "Engineering",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Validate request types and return actionable failures without private payloads.",
+    "rationale": "Unexpected input should fail predictably.",
+    "test": "Send an empty edit and reject it without echoing sensitive text.",
+    "risk": "Invalid write"
+  },
+  {
+    "id": "ENG-004",
+    "role": "Engineering",
+    "priority": "P0",
+    "status": "partial",
+    "requirement": "Automate unit, interface, integration and browser regression checks.",
+    "rationale": "Release decisions need repeatable evidence.",
+    "test": "Run from clean extraction and verify the C05 path plus urgent release guard.",
+    "risk": "Regression"
+  },
+  {
+    "id": "ENG-005",
+    "role": "Engineering",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Budget review latency, degraded operation and resource use under representative load.",
+    "rationale": "Average latency can hide stalls.",
+    "test": "Measure tail latency and record degraded behaviour under component failure.",
+    "risk": "Workflow interruption"
+  },
+  {
+    "id": "ENG-006",
+    "role": "Engineering",
+    "priority": "P1",
+    "status": "proposed",
+    "requirement": "Prepare staged deployment, rollback, downtime and record reconciliation drills.",
+    "rationale": "A release failure must preserve signed evidence.",
+    "test": "Restore the previous application and compare signed snapshots after recovery.",
+    "risk": "Unrecoverable upgrade"
+  },
+  {
+    "id": "ENG-007",
+    "role": "Engineering",
+    "priority": "P2",
+    "status": "proposed",
+    "requirement": "Maintain release provenance, dependency inventory and independent operator runbooks.",
+    "rationale": "A new maintainer should reproduce the release.",
+    "test": "Build from the recorded revision and compare released artefacts and benchmark counts.",
+    "risk": "Unrepeatable build"
+  }
+]
