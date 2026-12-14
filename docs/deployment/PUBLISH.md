@@ -1,30 +1,26 @@
-# Publish an independent project
+# Maintain the public release
 
-The release ZIP expands into a working source folder, a Git bundle and a short guide. Use Git and the [GitHub CLI](https://cli.github.com/manual/gh_repo_create) in PowerShell. Start in the extracted directory containing `errata-health.bundle`. Do not initialise a repository inside a portfolio.
+[Errata Health on GitHub](https://github.com/dnti07/errata-health) is an independent repository. The [walkthrough](https://dnti07.github.io/errata-health/) and [timed study](https://dnti07.github.io/errata-health/study.html) are static pages. The Python service runs locally.
 
-```powershell
-git clone .\errata-health.bundle errata-health-git
-Set-Location .\errata-health-git
-git bundle verify ..\errata-health.bundle
-git remote remove origin
-git status --short
-git log --oneline -5
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git
-$account = gh api user --jq .login
-if ($account -ne 'dnti07') { throw 'Choose the dnti07 account before creating a repository.' }
-gh repo create dnti07/errata-health --private --source=. --remote=origin --push
-if ($LASTEXITCODE -ne 0) { throw 'Stop and inspect the existing repository or account permissions. Never force a push.' }
-git fetch origin
-if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw 'Remote commit differs.' }
-gh repo view dnti07/errata-health --json nameWithOwner,visibility,url
+## Prepare a change
+
+Clone `https://github.com/dnti07/errata-health.git` and start a branch. Set up the [development environment](../../README.md#develop-and-verify) first. For a change to the interface, update the compiled client and portable walkthrough, then generate the two public pages.
+
+```sh
+npm --prefix frontend run build
+node scripts/build_preview.mjs
+python -m scripts.build_site
+python -m scripts.build_site --check
 ```
 
-This sequence creates a new private repository with the full commit history and reports its URL after checking the main commit. If the name already exists, stop and inspect its branches and history. Never overwrite it. If the CLI is already authenticated as dnti07, the browser login step can be skipped.
+Edit the original files under `frontend` or `study`. Changes to the generated pages alone will be overwritten. After editing the cover design in `frontend/cover.html`, run `python -m scripts.render_covers` with Playwright and Chromium installed. Inspect the two JPEGs in `docs/media` and update the repository social preview with `social-preview.jpg`. Rebuild the blueprint after changing its sources or artwork.
 
-Review the rights notices and repository contents before making the project public. Keep the preprint, participant files and training database out of Git. Share review access with an evaluator or choose public visibility after that check. Verify the URL while signed out before putting any public link in a scholarship application.
+## Verify publication
 
-## Optional public walkthrough
+1. Run the checks in the README. Review the full diff and the contents of `docs`. GitHub publishes that entire directory. Keep manuscript files, databases, participant exports and credentials out of the repository and its history.
+2. Review and merge the change into `main`. The [Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is the `/docs` folder on `main`. Keep `docs/.nojekyll` in place.
+3. Inspect the [workflow results](https://github.com/dnti07/errata-health/actions) for the published commit. A successful Pages deployment and the research checks are separate results.
+4. Open the live demo, choose **Clinician**, flag the first statement and check the suggested lines. Reload to verify that the session resets. Open the timed study, blueprint and GitHub links. Check the desktop and narrow-screen layouts.
 
-Only if you choose to publish the standalone fictional exercise, copy `demo/Errata-Health.html` to `docs/index.html` in your new repository. Commit that one file and choose GitHub Pages from main and /docs under repository settings. Review the entire docs directory first because it will also be published. Check the reported address after deployment. A static walkthrough resets at reload. The Python service remains local. See [publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [Git bundles](https://git-scm.com/docs/git-bundle).
+If a release breaks the walkthrough, revert the affected change in a reviewed commit and verify the replacement deployment. The local SQLite database is outside the Pages release.
 

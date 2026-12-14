@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Errata Health · Project cover</title>
+<style>
+  @font-face{font-family:"Bodoni Moda";src:url(public/assets/display.woff2)}
+  @font-face{font-family:"Bodoni Moda";font-style:italic;src:url(public/assets/italic.woff2)}
+  @font-face{font-family:"DM Sans";src:url(public/assets/text.woff2)}
+  *{box-sizing:border-box}
+  body{margin:0;color:#fff8ed;background:#180304;font-family:"DM Sans",sans-serif}
+  main{width:100vw;height:100vh;isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:0 6.3vw}
+  main:before{content:"";position:absolute;inset:0;z-index:-2;background:url(public/assets/heart.webp) right 5% center / auto 102% no-repeat;mask-image:linear-gradient(90deg,transparent 18%,black 57%,black 94%,transparent)}
+  main:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#3108108a,transparent 66%)}
+  .label{display:flex;align-items:center;gap:1.3vw;text-transform:uppercase;color:#f1cc91;font-size:1.24vw;letter-spacing:.215em}
+  .label svg{width:3.35vw}
+  h1{font:400 8.55vw/1.12 "Bodoni Moda",Georgia,serif;margin:1.4vw 0 .95vw -.4vw;letter-spacing:-.065em}
+  em{color:#f0ca8c;font-weight:400}
+  p{margin:0;color:#fff1dd;font:400 2.42vw/1.4 "DM Sans",sans-serif;letter-spacing:-.025em}
+  footer{margin-top:3.2vw;display:flex;gap:1.1vw;align-items:center;letter-spacing:.10em;font-size:1.17vw;text-transform:uppercase;color:#edd2ae}
+  footer:before{content:"";width:3.8vw;height:1px;background:#b7895b}
+  @media(max-aspect-ratio: 23/10) {
+     main{padding-inline:6.7vw}
+     main:before{background-position:right 0 center;background-size:auto 91%;mask-image:linear-gradient(90deg,transparent 22%,black 64%,black 95%,transparent),linear-gradient(transparent 3%,black 19%,black 80%,transparent 97%);mask-composite:intersect}
+     .label{font-size:1.31vw}
+     .label svg{width:3.9vw}
+     h1{margin:2vw 0 1.4vw -.5vw;font-size:8.45vw}
+     p{font-size:2.65vw}
+     footer{margin-top:4.7vw;font-size:1.38vw}
+  }
+</style>
+<main>
+  <div class="label">
+    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><g transform="translate(32 32)"><ellipse rx="8" ry="30"/><ellipse rx="8" ry="30" transform="rotate(45)"/><ellipse rx="8" ry="30" transform="rotate(90)"/><ellipse rx="8" ry="30" transform="rotate(-45)"/></g></svg>
+    Human-centred healthcare AI
+  </div>
+  <h1>Errata <em>Health</em></h1>
+  <p>AI drafts. Humans verify.</p>
+  <footer>Mohammad Hammad Faridi</footer>
+</main>
+</html>
+

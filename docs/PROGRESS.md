@@ -15,6 +15,6 @@ Research release 0.2.0 · 14 December 2026. Status refers to the agreed scope of
 | 08 | Four-role interface, tokens, desktop and mobile checks, portable file | Manual accessibility and language validation remain open. |
 | 09 | Crossover protocol, annotations, sample assumptions and KPIs | No participants recruited or outcomes established. |
 | 10 | Typed API, client, Python service and tests | The single-subject store cannot model multi-tenant permissions. |
-| 11 | Reproducible source tree, build, recovery, CI definition and publishing fallback | GitHub account route unavailable. Container and hosted jobs await runtime checks. |
+| 11 | Public source, reproducible build, recovery, CI and static demo | Check Actions for each release. The Python server stays local. |
 | 12 | Blueprint, traceability, release report and packaging | Keep the delivery boundary and research limitations visible in any public account. |
 

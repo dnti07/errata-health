@@ -1,22 +1,27 @@
+[![Errata Health by Mohammad Hammad Faridi. AI drafts. Humans verify. Open the live demo.](docs/media/hero.jpg)](https://dnti07.github.io/errata-health/)
+
+[**Open the live demo**](https://dnti07.github.io/errata-health/)  ·  [**Try the timed study**](https://dnti07.github.io/errata-health/study.html)  ·  [**Read the 108-page blueprint**](https://dnti07.github.io/errata-health/ERRATA_HEALTH_MASTER_BLUEPRINT.pdf)  ·  [Download the code](https://github.com/dnti07/errata-health/archive/refs/heads/main.zip)
+
 # Errata Health
 
-**AI drafts. Humans verify.** A research workspace for studying what a reviewer has to do when a convincing draft turns a request into a promise.
+A patient asks for a wheelchair. The clinic says availability depends on the day. A draft summary promises one. **Would you catch the difference?**
 
-![The Errata Health entry screen with four research roles](docs/media/entry.jpg)
+Errata Health is a research project by [Mohammad Hammad Faridi](https://www.linkedin.com/in/hammadfaridi07) about how people verify AI-assisted healthcare notes. It pairs scripted drafts with fictional conversations so you can trace a claim, correct it and see what happens after someone signs a summary.
 
-**Research release 0.2.0** · Python 3.12 · FastAPI · SQLite · React and TypeScript · English · fictional exercises only
+**Try it in a minute.** Open the demo, choose **Clinician**, then **Flag** the first statement and select **Check sources**. Compare lines 3 and 4. For a separate four-note exercise, try the timed study before reading the benchmark below.
 
-[Engineering blueprint](docs/ERRATA_HEALTH_MASTER_BLUEPRINT.pdf) · [Research evidence](docs/research/evidence.md) · [Verification method](docs/research/verification.md) · [Test report](docs/engineering-tests.md) · [Roadmap](docs/product/roadmap.md)
+**Research release 0.2.0** · Python 3.12 · FastAPI · SQLite · React · TypeScript
+
+[Research evidence](docs/research/evidence.md) · [Verification method](docs/research/verification.md) · [Test report](docs/engineering-tests.md) · [Roadmap](docs/product/roadmap.md)
 
 ## Start here
 
-Download or clone the project first. Opening the HTML source in a repository viewer will show code.
-
-| What you want | What to open |
+| What you want | Where to start |
 |---|---|
-| See the app immediately | Double-click [demo/Errata-Health.html](demo/Errata-Health.html). It works offline. Roles, decisions and audit events are simulated in memory. Reload to reset. |
-| Try a timed comparison | Open [study/Errata-Study.html](study/Errata-Study.html). Review four notes, export a session and [replay it with Python](study/README.md). |
-| Keep reviews and inspect real server controls | Run the local Python app below. It stores fictional decisions in SQLite. |
+| Explore four roles in a browser | [Open the walkthrough](https://dnti07.github.io/errata-health/). Decisions and audit events are simulated in memory. Reload to reset. |
+| Compare review time and accuracy | [Review four notes](https://dnti07.github.io/errata-health/study.html), export the session and [replay it with Python](study/README.md). |
+| Run either exercise offline | Extract the [source ZIP](https://github.com/dnti07/errata-health/archive/refs/heads/main.zip). Double-click `demo/Errata-Health.html` or `study/Errata-Study.html`. |
+| Keep reviews and inspect server controls | Run the local Python app below. It stores fictional decisions in SQLite. |
 | Prepare a research demonstration | Start on page 3 of the [blueprint](docs/ERRATA_HEALTH_MASTER_BLUEPRINT.pdf), then use the [interview walkthrough](docs/product/discussion.md). |
 
 > This is a research exercise. Never enter patient details, recordings, real results, names, contact information or credentials from another service. The simulated signatures have no clinical authority. No model or human outcome has been clinically validated.
@@ -27,7 +32,7 @@ The prebuilt client is included. Python 3.12 and an internet connection for inst
 
 ### Windows
 
-Extract the archive before starting. Double-click **Start-Errata.cmd** inside the **errata-health** folder. It uses the Python launcher, creates a local virtual environment, installs pinned packages if needed and starts the loopback server. The equivalent PowerShell commands from that folder are below.
+Extract the archive before starting. Double-click **Start-Errata.cmd** in the extracted project folder. It uses the Python launcher, creates a local virtual environment, installs pinned packages if needed and starts the loopback server. The equivalent PowerShell commands from that folder are below.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -111,6 +116,7 @@ npm --prefix frontend ci
 npm --prefix frontend test
 npm --prefix frontend run build
 node scripts/build_preview.mjs
+python -m scripts.build_site --check
 python -m playwright install chromium
 python -m scripts.check --browser
 python -m scripts.build_blueprint --check
@@ -125,7 +131,7 @@ For the research tools, see [the method](docs/research/verification.md). Use `py
 - [Delivery and known limitations](docs/PROGRESS.md), [risk register](docs/security/risks.md) and [regional decisions](docs/security/regulatory.md)
 - [Role requirements](docs/product/roles.md), [workflow rehearsals](docs/clinical-workflows/workflows.md) and [screen specifications](docs/product/design.md)
 - [Frontend development](frontend/README.md), [design tokens](docs/product/tokens/README.md) and [CI definition](.github/workflows/ci.yml)
-- [Private repository publication](docs/deployment/PUBLISH.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md), [licensing](LICENSE) and [changelog](CHANGELOG.md)
+- [Maintaining the live demo](docs/deployment/PUBLISH.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md), [licensing](LICENSE) and [changelog](CHANGELOG.md)
 
-The Git bundle supplied with the release preserves the development history. Publishing the code and operating a server are separate decisions. The walkthrough runs without hosting.
+[Entry screen](docs/media/entry.jpg) · [Project banner](docs/media/hero.jpg) · [Social preview](docs/media/social-preview.jpg) · [GitHub Actions](https://github.com/dnti07/errata-health/actions)
 

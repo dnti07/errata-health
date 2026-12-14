@@ -1,18 +1,20 @@
 {
   "inputs": {
-    "docs/PROGRESS.md": "7dc0044f49a94db4d797f26a6df2ff796a8384380f292695ba595d2072e0133e",
+    "docs/PROGRESS.md": "5379320fbc28bbb4aaaf1d00f2f6cdc74e3f419ce455a5e1ac9f4e23a972b352",
     "docs/api/endpoints.md": "0e4f333f403d9f37ef0c2c0b2e5f7da9b1221bd32c73f933a23f125337c6b95b",
     "docs/architecture/implementation.md": "a0d9ed8ab0b0c87d4a14bcc1fc969bce96da0a5027c329e570049f3e9928c4c3",
     "docs/architecture/interoperability.md": "8a6dae9620cc7c67516f14cb81553f924f64fc5d92ac9e50d605d49024204e8d",
     "docs/architecture/pipeline.md": "7ab5e258fe142d223eac0b43250bd4d90ee10a040948ffc82d24b1044cb86074",
     "docs/clinical-workflows/workflows.md": "10451bf8e4f507c633affc784897a025348d21e2cd1aac7471be6627248e2875",
     "docs/decisions/001-platform.md": "644848607091fc03c528e1e91f60738e5157dfe492d04b737f8458843283b77c",
-    "docs/deployment/runbook.md": "16d2861c3914cc4d5d17bff0d522d9f5cda2da841abdf81762343d779efa44f5",
-    "docs/engineering-tests.md": "d48ef1449ade391339006e217c8ad6a2dd477dc0dfd8320f2f78a6e64be904e9",
+    "docs/deployment/runbook.md": "7594b1b63b55c4352027a4bb020e6e03c2372bafcf829225c4762f84c62e17ba",
+    "docs/engineering-tests.md": "9a47ab21fe9d32589b0f21d1a35eceb74eef5c9c3f64e80c93ced67b248359a6",
     "docs/media/desk.jpg": "8b14dc94881c46c821c56aa3ddde53a42e2e11d69d3b49fc1766baa13e3e500e",
     "docs/media/entry.jpg": "8f6bd9db56a43ce7b1614a91fdb3eedf50ab76ca690c5c0c46ff7661046ce9e7",
+    "docs/media/hero.jpg": "250cabe2827f587ab233cedbb8ef04b9e57d3ca53da7d38ab8a421c3d3a19ea2",
     "docs/media/mobile.jpg": "67b907fc3c8c4335b5d5ba0a5f54d05badc4e5ec8fe73105efdec6040415dfb3",
     "docs/media/report.jpg": "10dc081c80c3f29c3936cbad9eb191f5e9f2fa813f369a40d96605633470d1fd",
+    "docs/media/social-preview.jpg": "8922dd046a3a4c5cc7a45b30c760a78fdfa002535c5f93e8a621be16a019705f",
     "docs/product/alignment.md": "c86533510a54a84980284a9b27c37aa23979cd8bdba0b95d5fdc0d2fdd50f5ec",
     "docs/product/catalogue.json": "22b9af210242d9753f23cf5f2db2928568a411e8835613876e5bd0cf9b25e62d",
     "docs/product/design.md": "7b7f35462c9b433913b7f6552ac02a964bba714052e71dd9622a58e55d14d643",
@@ -35,7 +37,7 @@
     "scripts/build_blueprint.py": "4a748dc9c5915c91547c29c885e86d10ea9a4906011be5ddf24e439112c919c0",
     "services/verification/benchmarks/development.json": "4a95100c46a13d9a99b1b9bea6c044d4a5f2431b548ba3b1a2324b4a7debc678"
   },
-  "pdf_sha256": "adacbd81b4942996a6cb600e2c75283db8f229b51542e2f0bd89f6a0bec96447",
+  "pdf_sha256": "0ead75558cf25bcb043e7fded415ed2eec49f61b1ffd88a54f1d6f5ce019f51b",
   "pages": 108,
   "references": 95,
   "chapter_pages": [

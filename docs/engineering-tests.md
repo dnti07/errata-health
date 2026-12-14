@@ -46,5 +46,5 @@
 
 [ASSUMPTION] Expand the golden exercises with unseen paraphrases. Generate boundary cases over decimal separators, amount and unit tokens, polarity, side and dates. Verify that changing a sensitive token triggers review and never silently converts a value. Run dependency, static and secret scans. Inject worker failure, storage pressure, lost receipts, consent changes during inference and stale caches before opening an external integration.
 
-The research, architecture, functional, local engineering and design gates pass only within the synthetic scope above. The delivery gate remains open for publishing under the requested identity and verifying hosted checks. Clinical, regulatory, live interoperability and participant-evidence gates remain closed.
+The research, architecture, functional, local engineering and design gates pass only within the synthetic scope above. Check GitHub Actions on dnti07/errata-health for the hosted results of each commit. Clinical, regulatory, live interoperability and participant-evidence gates remain closed.
 

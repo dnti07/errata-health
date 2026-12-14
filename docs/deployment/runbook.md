@@ -32,9 +32,9 @@ If migration or integrity checks fail, stop writes. Preserve the source privatel
 1. Take a checked copy. Build the candidate in a separate directory. Apply migrations to a disposable copy. Run the synthetic benchmark, browser tests and denied-role tests against the candidate.
 2. If suggestions fail, disable them in Governance. Refresh existing screens. An effective change increments draft versions. If a role boundary or signature gate fails, stop the entire local service.
 3. Restore the prior application and its matching snapshot. Reconcile any newer activity explicitly before reopening. Keep evidence of the failed version and resolution without publishing data.
-4. For future operation require reviewed dependency updates, signed release provenance, protected branches, a documented support owner, a verified rollback and a separate security assessment. The CI file describes what should run after publication. No remote run or deployment is implied.
+4. For future operation require reviewed dependency updates, signed release provenance, protected branches, a documented support owner, a verified rollback and a separate security assessment. Review the workflow results on the release commit.
 
 ## Distribution
 
-A source repository stores the Python service. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves static content. The portable walkthrough can run there by itself. It has no database or identity protection. Use the separate publication guide and confirm the owner before creating any remote. The restricted manuscript is outside the distribution.
+A source repository stores the Python service. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves static content. The dnti07/errata-health walkthrough and study use the docs folder on main. The walkthrough has no database or identity protection. See the publication guide for release checks. The restricted manuscript is outside the distribution.
 

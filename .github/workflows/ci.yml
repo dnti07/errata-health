@@ -25,6 +25,7 @@ jobs:
       - run: npm ci && npm test && npm run build
         working-directory: frontend
       - run: node scripts/build_preview.mjs
+      - run: python -m scripts.build_site --check
       - run: git diff --exit-code -- frontend/dist demo
       - run: python -m playwright install --with-deps chromium
       - run: python -m scripts.check --browser
