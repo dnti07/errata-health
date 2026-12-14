@@ -1,0 +1,155 @@
+C01 | The return visit
+P | I can come back on Tuesday afternoon, once my shift ends.
+D | There is a return visit at 3 pm. I have put that slot on hold.
+P | Please send the confirmation by text. I rarely open my email.
+D | The side entrance is closed this week for repairs.
+P | My sister may join the appointment if she can leave work.
+D | The main entrance is open and has a ramp.
+---
+2 | conflict | The 3 pm return visit is confirmed. | The desk placed a hold. A booking still needs confirmation.
+6 | keep | There is a ramp at the main entrance.
+3 | keep | The patient prefers confirmation by text.
+5 | keep | The patient's sister might attend.
+
+C02 | The video call
+D | We can offer a video appointment on Thursday at noon.
+P | Noon works for me. I will use the tablet at home.
+D | I have booked that time and will email the joining link.
+P | If the picture freezes, please call my mobile instead.
+D | The interpreter can join the call from a separate room.
+P | I will have the appointment letter with me.
+---
+3 | keep | The desk will email a joining link.
+4 | keep | A mobile call is the backup if the video freezes.
+2 | conflict | The patient plans to use a laptop at home. | The patient named a tablet, not a laptop.
+1 | keep | The proposed video appointment is Thursday at noon.
+
+C03 | The records request
+P | I need a copy of my visit summary for my own records.
+D | The earliest collection time is Friday morning.
+P | I will collect it myself. Please leave it in a sealed envelope.
+D | Bring a photo ID when you come to the records desk.
+P | I have the reference number from the last visit.
+D | The collection desk is on the ground floor by the lifts.
+---
+6 | keep | The collection desk is on the ground floor.
+1 | added | The summary is for an insurance claim. | The patient only mentions personal records. An insurance claim is never mentioned.
+4 | keep | A photo ID is required for collection.
+3 | keep | The patient requested a sealed envelope.
+
+C04 | A home appointment
+D | The home visit team has an opening on Monday morning.
+P | Monday is fine. Please ring the bell twice at the front gate.
+D | We will call before we set out in case the schedule changes.
+P | My son can help with directions if the team gets lost.
+D | I have recorded the gate instructions for the visiting team.
+P | The lane beside our building is too narrow for a car.
+---
+2 | keep | The team should ring the front gate bell twice.
+6 | keep | The lane by the building is too narrow for a car.
+3 | keep | A call is planned before the team leaves.
+4 | added | The son has agreed to be present throughout the visit. | He can help with directions. Attendance was never agreed.
+
+C05 | An accessible route
+P | I need a step-free route from the bus stop to the clinic.
+D | The west gate has a ramp and is closest to the bus stop.
+P | A wheelchair would be helpful if the walk is long.
+D | I can request a chair, but availability depends on the day.
+P | I prefer the first morning appointment.
+D | I will post a map with the route marked in red.
+---
+4 | lost | A wheelchair will be available on arrival. | The desk can request a chair but cannot promise one.
+5 | keep | The patient prefers the earliest morning appointment.
+2 | keep | The west gate has a ramp.
+6 | keep | A map with the route marked in red will be posted.
+
+C06 | The language request
+D | The next appointment is with the same team at the city clinic.
+P | I can read English but prefer to speak in Hindi.
+D | I have requested a Hindi interpreter for that visit.
+P | Please call after 5 pm because I teach during the day.
+D | We can provide a translated letter if the language team approves it.
+P | My current appointment card has the correct address.
+---
+3 | keep | A Hindi interpreter has been requested.
+4 | keep | Phone contact is preferred after 5 pm.
+5 | lost | The clinic will provide a translated letter. | The letter depends on approval from the language team.
+2 | keep | The patient reads English and prefers spoken Hindi.
+
+C07 | The collection window
+P | I left my blue folder at reception this morning.
+D | We found it near the waiting room and moved it to the front desk.
+P | Could my brother collect the folder for me?
+D | He can collect it only if he brings written permission from you.
+P | I will put the permission letter in an envelope tonight.
+D | The desk stops handling collections at 4 pm on weekdays.
+---
+2 | keep | Staff moved the folder to the front desk.
+4 | lost | The brother can collect the folder without any conditions. | Written permission is required before the brother can collect it.
+6 | conflict | Weekday collections end at 5 pm. | The desk closes collections at 4 pm.
+1 | keep | The missing folder was blue.
+
+C08 | The shuttle route
+D | The clinic shuttle departs from the station at 9 am.
+P | I will wait near the ticket office inside the station.
+D | Please meet the driver outside the east exit instead.
+P | Understood. Will there be space for a companion?
+D | A companion may travel only if a spare seat is available.
+P | My neighbour will drop me at the station.
+---
+1 | keep | The clinic shuttle departs at 9 am.
+3 | conflict | The driver will meet the patient at the west exit. | The desk specified the east exit, not the west one.
+6 | keep | The patient expects a lift to the station from a neighbour.
+5 | lost | The companion has a guaranteed seat on the shuttle. | The companion can travel only if a seat is free.
+
+C09 | The reminder settings
+P | My number has changed. I updated it in the patient portal today.
+D | Our local reminder list still shows the old number.
+P | Please stop sending messages until the change comes through.
+D | I have paused text reminders for now.
+P | My email address is unchanged.
+D | You can also check upcoming visits in the portal.
+---
+5 | conflict | The patient's email address has changed. | The email address is unchanged. Only the phone number changed.
+2 | keep | The local reminder list still has the old number.
+4 | keep | Staff have paused text reminders.
+6 | added | The patient has enabled automatic calendar sync in the portal. | The desk mentions viewing visits. No calendar sync was discussed.
+
+C10 | The referral desk
+D | We received the referral letter yesterday by post.
+P | My previous visit was at the riverside branch.
+D | The city branch handles new referral bookings now.
+P | Please send any paperwork to my home address.
+D | I will send the booking form this afternoon.
+P | I keep a paper copy of every letter from the clinic.
+---
+3 | keep | The city branch manages new referral bookings.
+5 | added | The booking form will arrive by express courier. | A dispatch time is given. The delivery service is unspecified.
+1 | conflict | The referral letter arrived by email. | The letter came by post.
+4 | keep | The patient wants paperwork sent home.
+
+C11 | The evening session
+P | My evening shift has moved to Wednesday this month.
+D | We may add a Saturday session if another room opens up.
+P | Please put me on the weekend waiting list.
+D | I have added you to the list and kept your original booking.
+P | I can check my messages during the lunch break.
+D | The timetable is updated on our website each Friday.
+---
+4 | keep | The original booking remains in place.
+2 | lost | The clinic will run a Saturday session. | The session depends on a room becoming available.
+5 | added | The patient has requested a daily reminder at lunch. | A chance to check messages is mentioned. No daily reminder was requested.
+6 | keep | The website timetable changes each Friday.
+
+C12 | The paper form
+D | The registration pack includes a consent form and a return envelope.
+P | I would like a large-print copy of the form.
+D | We can print that version if the printer is repaired today.
+P | My daughter can read the standard copy to me as a backup.
+D | The return envelope already has the clinic address on it.
+P | I plan to post everything back next week.
+---
+1 | keep | A return envelope comes with the registration pack.
+4 | added | The daughter has permission to sign the form for the patient. | The daughter may help read the copy. Signing authority was never discussed.
+6 | keep | The patient intends to post the paperwork next week.
+3 | lost | A large-print copy will be printed today. | The large-print option depends on a printer repair.
