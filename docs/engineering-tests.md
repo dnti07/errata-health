@@ -21,7 +21,7 @@
 
 ## Browser observations
 
-[BRIEF] Four viewport widths were checked at 320, 390, 768 and 1440 CSS pixels. Axe-core 4.11.1 scanned 14 interface states at two widths. The configured A and AA rule set reported zero violations. A keyboard test caught lost focus after closing a dialog and a repeat-selection check exposed a case navigation issue. Both fixes were retested. The no-install file was opened with networking disabled. Signing, questioning, replying, report acknowledgement, release and reset completed.
+[BRIEF] Layout checks covered 320, 390, 768 and 1440 CSS pixels. Across 14 states at two widths, axe-core 4.11.1 found no violations of the configured A and AA rules. Keyboard focus and case selection fixes passed retests. The offline handout completed both workflows and reset with networking disabled.
 
 [UNVERIFIED] The checks cover a Chromium implementation. Safari, Firefox, assistive technology with human users, cultural and language review, a full WCAG audit, external penetration testing, Docker runtime and hosted CI remain outside the evidence. The study population has not been recruited. Typing unrelated data into free-text fields is possible. Use only fictional text.
 
