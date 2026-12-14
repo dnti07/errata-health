@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!services/
+!services/**
+!backend/
+!backend/**
+!frontend/
+frontend/*
+!frontend/dist/
+!frontend/dist/**
+**/__pycache__/
+**/*.pyc
+**/tests/
+**/*.db*
+
