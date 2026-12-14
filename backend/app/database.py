@@ -12,7 +12,6 @@ from pathlib import Path
 
 MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
 ROLES = ("patient", "clinician", "laboratory", "governance")
-MODEL = "scripted-errata-1.0"
 
 
 def utc() -> str:
@@ -122,18 +121,15 @@ def initialise(path: Path) -> None:
 
 
 def seed(db: sqlite3.Connection) -> None:
-    from services.verification import cases
+    from services.adapters import DraftSource, ScriptedSource
 
-    bank = cases()
+    source: DraftSource = ScriptedSource()
     db.executemany("INSERT INTO identities(role) VALUES(?)", [(role,) for role in ROLES])
     db.executemany("INSERT INTO settings VALUES(?,1)", [("consent",), ("assistance",)])
     for cid in ("C05", "C06", "C07", "C03"):
-        case = bank[cid]
-        turns = [
-            ("Clinic" if who == "D" else "Patient") + ": " + line
-            for who, line in case["turns"]
-        ]
-        claims = [item["text"] for item in case["claims"]]
+        case = source.load(cid)
+        turns = list(case.turns)
+        claims = list(case.claims)
         summary = []
         decisions = []
         signed = cid == "C03"
@@ -152,7 +148,7 @@ def seed(db: sqlite3.Connection) -> None:
             ]
         values = {
             "id": cid,
-            "title": case["name"],
+            "title": case.title,
             "state": "signed" if signed else "draft",
             "version": 1,
             "turns": encode(turns),
@@ -161,7 +157,7 @@ def seed(db: sqlite3.Connection) -> None:
             "summary": encode(summary),
             "signed_at": utc() if signed else None,
             "signed_by": "clinician" if signed else None,
-            "model": MODEL,
+            "model": case.source_version,
         }
         values["signature"] = snapshot_hash(values) if signed else None
         db.execute(
